@@ -5,12 +5,14 @@
     "perfil": "https://www.instagram.com/meco_mundo_canino/",
     "available": "false = el archivo aún no está en el proyecto; el sitio usa la inserción oficial de Instagram mientras tanto. Para incorporarlos: python3 scripts/import_media.py CARPETA y luego node scripts/build.mjs",
     "pendientes": [
-      "Archivos de imagen y video de las 12 publicaciones (descargados en el equipo de la persona como meco_<código>_<n>.webp/.mp4).",
+      "Faltan 2 archivos: meco_Dce9ZNghHV9_1.webp (foto de Evert Ramírez) y meco_Dce8swPhMPu_1.webp. Las otras 10 publicaciones ya están importadas.",
       "Historias destacadas EQUIPO, SERVICIOS y TARIFAS: requieren iniciar sesión en Instagram.",
       "Publicaciones anteriores a las 12 visibles sin iniciar sesión, si existen.",
-      "Logotipo original en alta calidad (solo está disponible la foto de perfil de 150 px).",
+      "Logotipo original en alta calidad. Mientras tanto se usa un recorte de 516 px de la portada del reel DcTnQ1HguSJ (public/assets/meco/logo/).",
       "Fotografías de productos: no se encontraron productos en el perfil público."
-    ]
+    ],
+    "recortes": "Recortes derivados (portada, servicios, nosotros) en public/assets/meco/{banners,services,dogs}/, tomados de fotos y fotogramas de las publicaciones DcwGyGeoMxu, DdhC2csM_Kf, DcbqWgJBJ1E, Dci4WQRxWFq y DcWaFKaOEIT.",
+    "originales": "Los videos originales (instagram/*.mp4) no se suben a git (.gitignore); el sitio usa las versiones web de reels/."
   },
   "brand": {
     "name": "MECO Mundo Canino",
@@ -106,7 +108,7 @@
     },
     {
       "id": "DdhC2csM_Kf",
-      "name": "Nuestro making off en el día a día",
+      "name": "Making of de un día en la guardería",
       "type": "reel",
       "category": "servicios",
       "filters": [
@@ -118,7 +120,7 @@
       "description": "Nuestro making off en el día a día",
       "text": "Detrás de cada colita feliz hay un día lleno de juegos, socialización, aprendizaje y mucha diversión. Porque una buena guardería no es solo jugar… ¡también es aprender, socializar y pasarla increíble!",
       "source": "https://www.instagram.com/reel/DdhC2csM_Kf/",
-      "available": false,
+      "available": true,
       "media": [
         {
           "type": "video",
@@ -133,18 +135,18 @@
     },
     {
       "id": "DdaF-bssSQ3",
-      "name": "Adiestramiento canino en Cali",
+      "name": "Antenas caninas",
       "type": "reel",
       "category": "servicios",
       "filters": [
         "videos",
-        "servicios"
+        "consejos"
       ],
       "date": "2026-09-17",
-      "description": "Adiestramiento canino en Cali",
+      "description": "Historieta animada «Antenas caninas» publicada por MECO",
       "text": "#adiestramientocanino #hotelparaperros #perroscali #adiestramientocali",
       "source": "https://www.instagram.com/reel/DdaF-bssSQ3/",
-      "available": false,
+      "available": true,
       "media": [
         {
           "type": "video",
@@ -159,7 +161,7 @@
     },
     {
       "id": "DdMVAj5TBvi",
-      "name": "Cada sesión fortalece el vínculo",
+      "name": "Entrena con Naomi",
       "type": "reel",
       "category": "servicios",
       "filters": [
@@ -171,7 +173,7 @@
       "description": "Cada sesión fortalece el vínculo",
       "text": "Porque cada sesión es una oportunidad para aprender, fortalecer el vínculo y avanzar juntos, en MECO trabajamos desde la confianza, la comunicación y el vínculo para construir aprendizajes que perduren.",
       "source": "https://www.instagram.com/reel/DdMVAj5TBvi/",
-      "available": false,
+      "available": true,
       "media": [
         {
           "type": "video",
@@ -197,7 +199,7 @@
       "description": "Odín, el consentido del hotel",
       "text": "¡Hoy Odín nos enseña su arduo trabajo! El consentido del hotel nos muestra cómo es su día de guardería: juegos, ejercicio, socialización y entrenamiento.",
       "source": "https://www.instagram.com/reel/DdCZX3-NGN-/",
-      "available": false,
+      "available": true,
       "media": [
         {
           "type": "video",
@@ -223,7 +225,7 @@
       "description": "Más que un hotel canino",
       "text": "Más que un hotel canino: una experiencia pensada para su bienestar. En MECO Mundo Canino tu perro disfruta de socialización, juegos, entrenamiento, piscina, paseos y acompañamiento 24/7, en un ambiente seguro, respetuoso y lleno de amor.",
       "source": "https://www.instagram.com/p/DcwGyGeoMxu/",
-      "available": false,
+      "available": true,
       "media": [
         {
           "type": "image",
@@ -280,7 +282,7 @@
       "description": "Amar también es aprender a entenderlos",
       "text": "A veces, por amor, hacemos cosas pensando que son lo mejor para nuestros perros… pero amar también es aprender a entender lo que realmente necesitan. Tener muchos juguetes ≠ estar bien estimulado. Cansarlo muchísimo ≠ tener un perro equilibrado. Regañarlo ≠ enseñarle qué hacer.",
       "source": "https://www.instagram.com/p/DcoLrlrkWsY/",
-      "available": false,
+      "available": true,
       "media": [
         {
           "type": "image",
@@ -326,7 +328,7 @@
     },
     {
       "id": "Dci4WQRxWFq",
-      "name": "Detrás de cámaras con Mora",
+      "name": "Detrás de escenas con Morita",
       "type": "reel",
       "category": "dogs",
       "filters": [
@@ -337,7 +339,7 @@
       "description": "Detrás de cámaras con Mora",
       "text": "Detrás de cámaras con Mora… porque ser una estrella también tiene sus bloopers. Antes de la toma perfecta hubo miradas a cámara, movimientos inesperados, mucha actitud y, claro… ¡Mora haciendo de las suyas!",
       "source": "https://www.instagram.com/reel/Dci4WQRxWFq/",
-      "available": false,
+      "available": true,
       "media": [
         {
           "type": "video",
@@ -352,7 +354,7 @@
     },
     {
       "id": "DcbqWgJBJ1E",
-      "name": "Agility + propiocepción",
+      "name": "Agility y propiocepción con Mora Light",
       "type": "reel",
       "category": "services",
       "filters": [
@@ -364,7 +366,7 @@
       "description": "Agility + propiocepción",
       "text": "A través del agility y los ejercicios de propiocepción canina trabajamos equilibrio, coordinación, concentración, confianza y control corporal. ¡Porque entrenar también es jugar, explorar y superar nuevos retos!",
       "source": "https://www.instagram.com/reel/DcbqWgJBJ1E/",
-      "available": false,
+      "available": true,
       "media": [
         {
           "type": "video",
@@ -392,7 +394,7 @@
       "description": "Desensibilización con Aslan",
       "text": "Más confianza, menos estrés. La desensibilización canina ayuda a nuestros perros a afrontar estímulos y situaciones con mayor seguridad, calma y bienestar. Con Aslan trabajamos paso a paso, respetando su ritmo y construyendo experiencias positivas.",
       "source": "https://www.instagram.com/reel/DcWaFKaOEIT/",
-      "available": false,
+      "available": true,
       "media": [
         {
           "type": "video",
@@ -418,7 +420,7 @@
       "description": "Un segundo hogar para tu mejor amigo",
       "text": "Juego, descanso, amor y cuidado 24/7. Porque ellos también merecen unas vacaciones llenas de diversión y bienestar. ¿Quieres que tu peludito sea parte de nuestra familia? ¡Te esperamos!",
       "source": "https://www.instagram.com/reel/DcTnQ1HguSJ/",
-      "available": false,
+      "available": true,
       "media": [
         {
           "type": "video",

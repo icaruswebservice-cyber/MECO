@@ -60,7 +60,7 @@ export const BIENESTAR = [
     titulo: "Actividad física y bienestar emocional",
     icon: "agility",
     tone: "navy",
-    image: null,
+    image: "public/assets/meco/services/agility.webp", // fotograma de un reel de MECO
     descripcion: "Paseos, juego, retos mentales, socialización y descanso, respetando los tiempos de cada perro.",
     puntos: [
       ["Paseos diarios", "Acceso diario a un espacio seguro para correr y explorar (RSPCA), en las horas frescas del día (AVMA)."],
@@ -77,7 +77,7 @@ export const BIENESTAR = [
     titulo: "Tenencia responsable",
     icon: "home",
     tone: "coral",
-    image: null,
+    image: "public/assets/meco/dogs/odin.webp", // fotograma de un reel de MECO
     descripcion: "Identificación, esterilización informada, adopción responsable y protección frente al abandono.",
     puntos: [
       ["Identificación y seguridad", "Placa con datos y microchip ayudan a que un perro perdido vuelva a casa (ASPCA)."],

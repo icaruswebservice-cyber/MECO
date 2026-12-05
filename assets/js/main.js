@@ -45,11 +45,6 @@
     else if (!el.textContent.trim()) el.remove();
   });
 
-  if (has(C.brand?.logo)) {
-    $$("[data-logo]").forEach((a) => {
-      a.innerHTML = `<img class="brand-logo" src="${esc(C.brand.logo)}" alt="${esc(C.brand.name)}" width="160" height="48">`;
-    });
-  }
 
   /* ---------------- Hero ---------------- */
   const heroImg = has(C.hero?.image) ? C.hero.image : refImage(C.hero?.contentRef, "full");

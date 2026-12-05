@@ -23,9 +23,9 @@ window.MECO_CONFIG = {
     name: "MECO Mundo Canino",
     shortName: "MECO",
     tagline: "Hotel y Guardería Canina en Cali", // Bio de Instagram
-    // Logotipo oficial. PENDIENTE: subir el archivo original (SVG o PNG transparente)
-    // a assets/img/ y poner aquí la ruta. Mientras tanto se usa un monograma tipográfico.
-    logo: null,
+    // Logotipo recortado de la portada del reel DcTnQ1HguSJ (540 px).
+    // PENDIENTE: reemplazar por el archivo original en alta (SVG o PNG transparente).
+    logo: "public/assets/meco/logo/meco-logo.webp",
   },
 
   /* ---------- Sitio / SEO ---------- */
@@ -49,7 +49,8 @@ window.MECO_CONFIG = {
   /* ---------- Contacto ---------- */
   contact: {
     // Número publicado en las publicaciones de Instagram (📲 310 555 8484).
-    // Formato internacional SIN "+", espacios ni guiones. PENDIENTE confirmar que es WhatsApp.
+    // Formato internacional SIN "+", espacios ni guiones.
+    // Confirmado: MECO lo publica como "Reserva por WhatsApp 3105558484" (carrusel DcwGyGeoMxu).
     whatsapp: "573105558484",
     phoneDisplay: "310 555 8484",
     phone: "+573105558484",
@@ -98,12 +99,13 @@ window.MECO_CONFIG = {
     // Frase publicada por MECO: "Un segundo hogar para tu mejor amigo."
     lead:
       "En MECO Mundo Canino tu perro disfruta de juego, socialización, entrenamiento y acompañamiento 24/7 en un ambiente seguro, respetuoso y lleno de amor, en La Reforma, Cali.",
-    // PENDIENTE: foto protagonista (horizontal, mín. 1600 px). Ej: "assets/img/hero.jpg"
-    image: null,
+    // Recorte de la foto de la piscina publicada en el carrusel DcwGyGeoMxu (foto 4).
+    // Para cambiarla, pon aquí la ruta de otra foto propia (vertical 4:5, mín. 1000 px).
+    image: "public/assets/meco/banners/hero-piscina.webp",
     // Mientras no haya foto propia, se usa esta foto del Instagram si ya fue importada
     // (id de publicación y número de foto en data/meco-content.json).
     contentRef: { id: "DcwGyGeoMxu", index: 0 },
-    imageAlt: "Perro feliz en las instalaciones de MECO Mundo Canino",
+    imageAlt: "Integrante del equipo de MECO con un perro en la piscina",
   },
 
   /* ---------- Instalaciones (confirmadas en la bio) ---------- */
@@ -112,6 +114,9 @@ window.MECO_CONFIG = {
     { icon: "pool", name: "Piscina", text: "Diversión y ejercicio refrescante." },
     { icon: "agility", name: "Agility", text: "Circuitos para equilibrio, coordinación y confianza." },
     { icon: "gym", name: "Gimnasio", text: "Propiocepción y control corporal." },
+    // Publicado en el carrusel DcwGyGeoMxu ("Ellos también merecen vacaciones")
+    { icon: "food", name: "Comida personalizada", text: "Alimentación adaptada a cada perrito durante su estadía." },
+    { icon: "users", name: "Acompañamiento 24/7", text: "Siempre hay mínimo dos personas en el lugar." },
   ],
 
   /* ---------- Nosotros ---------- */
@@ -133,10 +138,16 @@ window.MECO_CONFIG = {
       "Hotel y guardería con patio, piscina, agility y gimnasio",
       "Diagnóstico conductual y planes personalizados",
       "Seguimiento de resultados junto a la familia",
-      "Acompañamiento 24/7 para huéspedes del hotel",
+      "Acompañamiento 24/7, con mínimo dos personas siempre presentes",
+      "Metodología basada en el respeto: no obligamos a tu perrito a hacer nada que no quiera",
+      "Cada perrito tiene su propio grupito de amigos para que socialice a su ritmo",
+      "Aquí no son huéspedes, son parte de nuestra familia",
     ],
-    // PENDIENTE: fotos reales de las instalaciones / del equipo con el perro.
-    images: [],
+    // Recortes de publicaciones de MECO (carrusel DcwGyGeoMxu y reel DdhC2csM_Kf).
+    images: [
+      { src: "public/assets/meco/services/patio-instalaciones.webp", alt: "Zona techada de MECO con obstáculos de agility y césped" },
+      { src: "public/assets/meco/dogs/guarderia-amigos.webp", alt: "Dos perros de la guardería de MECO" },
+    ],
   },
 
   /* ---------- Equipo ---------- */
@@ -166,7 +177,7 @@ window.MECO_CONFIG = {
         "Estadías con juego, descanso, socialización, piscina, paseos y acompañamiento 24/7, en un ambiente seguro y lleno de amor.",
       features: ["Acompañamiento 24/7", "Piscina y patio", "Socialización y juego"],
       price: null,
-      image: null, // foto propia (opcional)
+      image: "public/assets/meco/services/hotel.webp", // recorte de una publicación de MECO
       contentRef: { id: "DcTnQ1HguSJ", index: 0 }, // portada del reel relacionado
       featured: true,
     },
@@ -179,7 +190,7 @@ window.MECO_CONFIG = {
         "Una buena guardería no es solo jugar: es aprender, socializar y pasarla increíble. Juegos, ejercicio, socialización y entrenamiento durante el día.",
       features: ["Juego y ejercicio", "Socialización", "Entrenamiento"],
       price: null,
-      image: null, // foto propia (opcional)
+      image: "public/assets/meco/services/guarderia.webp", // recorte de una publicación de MECO
       contentRef: { id: "DdhC2csM_Kf", index: 0 }, // portada del reel relacionado
     },
     {
@@ -191,7 +202,7 @@ window.MECO_CONFIG = {
         "Educar a tu perro no se trata solo de un «sentado» o un «quieto»: trabajamos desde la confianza, la comunicación y el vínculo para aprendizajes que perduren.",
       features: ["Planes personalizados", "Trabajo con la familia", "Refuerzo del vínculo"],
       price: null,
-      image: null, // foto propia (opcional)
+      image: "public/assets/meco/services/adiestramiento.webp", // recorte de una publicación de MECO
       contentRef: { id: "DdMVAj5TBvi", index: 0 }, // portada del reel relacionado
     },
     {
@@ -203,7 +214,7 @@ window.MECO_CONFIG = {
         "Diagnóstico conductual, planes personalizados y seguimiento de resultados para protección de recursos, hiperapego, frustración, reactividad y agresividad. Incluye trabajo de desensibilización, respetando el ritmo de cada perro.",
       features: ["Diagnóstico conductual", "Desensibilización", "Seguimiento de resultados"],
       price: null,
-      image: null, // foto propia (opcional)
+      image: "public/assets/meco/services/conducta.webp", // recorte de una publicación de MECO
       contentRef: { id: "DcWaFKaOEIT", index: 0 }, // portada del reel relacionado
     },
     {
@@ -215,7 +226,7 @@ window.MECO_CONFIG = {
         "Ejercicios que trabajan equilibrio, coordinación, concentración, confianza y control corporal. Porque entrenar también es jugar, explorar y superar nuevos retos.",
       features: ["Equilibrio y coordinación", "Concentración", "Confianza"],
       price: null,
-      image: null, // foto propia (opcional)
+      image: "public/assets/meco/services/agility.webp", // recorte de una publicación de MECO
       contentRef: { id: "DcbqWgJBJ1E", index: 0 }, // portada del reel relacionado
     },
   ],

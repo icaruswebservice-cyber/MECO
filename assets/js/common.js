@@ -72,6 +72,14 @@
     return tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
   };
   const waUrl = (text) => (waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(text || waMsg("general"))}` : null);
+  // Logotipo: si hay archivo configurado, reemplaza el monograma en cabecera y pie
+  if (C.brand && C.brand.logo) {
+    const root = document.body.dataset.root || "";
+    document.querySelectorAll(".brand .brand-mark").forEach((m) => {
+      m.classList.add("has-logo");
+      m.innerHTML = `<img src="${root}${C.brand.logo}" alt="" width="48" height="48" decoding="async">`;
+    });
+  }
   const contactHref = document.body.dataset.root ? `${document.body.dataset.root}#contacto` : "#contacto";
   function bindWa(el, text) {
     const url = waUrl(text);

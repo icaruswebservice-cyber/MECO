@@ -68,16 +68,17 @@ Un campo vacío (`""` o `null`) se trata como pendiente y el sitio lo oculta o m
 
 | Dato | Campo en config.js | Estado |
 |---|---|---|
-| Número de WhatsApp | `contact.whatsapp` | Tomado de las publicaciones de Instagram (310 555 8484). Confirmar. |
-| Logotipo original | `brand.logo` | Pendiente (se usa un monograma) |
-| Foto principal (hero) | `hero.image` | Pendiente |
-| Fotos y videos del Instagram | `public/assets/meco/` vía `scripts/import_media.py` | Descargados en el equipo de la persona; falta importarlos |
+| Número de WhatsApp | `contact.whatsapp` | Confirmado: MECO lo publica como "Reserva por WhatsApp 3105558484". |
+| Logotipo original | `brand.logo` | Provisional: recorte de 516 px de la portada de un reel (`public/assets/meco/logo/`). Falta el archivo original en alta. |
+| Foto principal (hero) | `hero.image` | Provisional: recorte de la foto de la piscina del carrusel DcwGyGeoMxu |
+| Fotos y videos del Instagram | `public/assets/meco/` vía `scripts/import_media.py` | 10 de 12 importadas. Faltan `meco_Dce9ZNghHV9_1.webp` (foto de Evert) y `meco_Dce8swPhMPu_1.webp` |
 | Tarifas | `services[].price` | Pendiente (están en la historia destacada "TARIFAS" de Instagram) |
 | Dirección exacta y enlace de Google Maps | `contact.address.street`, `contact.mapsQuery`, `contact.mapsLink` | Pendiente (hoy: La Reforma, Cali) |
 | Horarios | `contact.hours` | Pendiente |
 | Correo electrónico | `contact.email` | Pendiente |
 | Historia de la marca | `about.story` | Pendiente |
 | Testimonios reales | `testimonials` | Pendiente |
+| Usuario de Instagram | `contact.instagram` | `meco_mundo_canino`. Una diapositiva muestra `@meco.mundocanino`, pero ese perfil no existe en Instagram. |
 | Dominio | `site.url` (luego `node scripts/build.mjs`), `robots.txt` | Pendiente |
 | Imagen para redes (1200×630) | `site.ogImage` | Pendiente |
 
@@ -108,3 +109,9 @@ Settings → Pages → Source: "Deploy from a branch" → `main` / root. Despué
 - Hero: horizontal o vertical de al menos 1600 px de lado mayor.
 - Servicios: 1200×750 px. Galería: 1200 px de lado mayor.
 - Todas las imágenes del contenido se cargan con lazy loading.
+
+## Peso de los videos
+
+- `public/assets/meco/reels/` guarda las versiones web de los reels (H.264, 960 px de alto, `faststart`), unos 22 MB en total.
+- Los videos originales que copia `import_media.py` en `public/assets/meco/instagram/*.mp4` están en `.gitignore`: se conservan en el equipo, no en el repositorio.
+- Los recortes de portada, servicios y Nosotros (`banners/`, `services/`, `dogs/`) salen de fotos y fotogramas de publicaciones de MECO; se pueden reemplazar por fotos propias cambiando la ruta en `config.js` o `data/bienestar.mjs`.
