@@ -314,7 +314,7 @@ button { font: inherit; cursor: pointer; }
 }
 .service-card:nth-child(4), .service-card:nth-child(5) { grid-column: span 3; }
 .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
-.service-card:nth-child(4) .service-media, .service-card:nth-child(5) .service-media { aspect-ratio: 21 / 9; }
+.service-card:nth-child(4) .service-media, .service-card:nth-child(5) .service-media { aspect-ratio: 16 / 8; }
 .service-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(150deg, var(--royal), var(--navy)); }
 .service-card:nth-child(2n) .service-media { background: linear-gradient(150deg, #3a77e6, #142a78); }
 .service-card:nth-child(3n) .service-media { background: linear-gradient(150deg, #5d9be8, var(--royal-600)); }
@@ -491,17 +491,23 @@ button { font: inherit; cursor: pointer; }
 .form-status.err { background: #fff0ee; color: #a3271a; }
 .form-status a { color: inherit; }
 
-.map-wrap { margin-top: clamp(2rem, 5vw, 3.5rem); border-radius: var(--r-lg); overflow: hidden; height: 380px; position: relative; background: linear-gradient(150deg, var(--sky-100), #d6e6fb); box-shadow: var(--shadow-sm); }
+.map-wrap { margin-top: clamp(2rem, 5vw, 3.5rem); border-radius: var(--r-lg); overflow: hidden; height: 440px; position: relative; background: linear-gradient(150deg, var(--sky-100), #d6e6fb); box-shadow: var(--shadow-sm); }
 .map-wrap iframe { width: 100%; height: 100%; border: 0; }
-.map-load { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; border: 0; background: transparent; color: var(--navy); font-weight: 700; font-size: 1.05rem; }
-.map-load .ico { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--navy); color: #fff; box-sizing: content-box; transition: transform .4s var(--ease); }
-.map-load:hover .ico { transform: translateY(-4px); }
-.map-load small { font-weight: 500; color: var(--muted); font-size: .88rem; }
+.map-frame { position: absolute; inset: 0; display: grid; place-items: center; }
+.map-frame iframe { width: 100%; height: 100%; border: 0; }
+.map-loading { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); font-weight: 600; }
+.map-card { position: absolute; left: 1rem; bottom: 1rem; right: 1rem; max-width: 460px; display: grid; grid-template-columns: auto 1fr; gap: .4rem .9rem; align-items: center; padding: 1rem 1.1rem; border-radius: var(--r-md); background: rgba(255,255,255,.96); box-shadow: var(--shadow-lg); backdrop-filter: blur(6px); }
+.map-pin { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; }
+.map-pin .ico { width: 20px; height: 20px; }
+.map-card strong { display: block; color: var(--navy); font-family: var(--ff-display); font-size: 1.1rem; }
+.map-card span:not(.map-pin) { display: block; color: var(--muted); font-size: .88rem; line-height: 1.35; }
+.map-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
 
 @media (max-width: 860px) {
   .contact-grid { grid-template-columns: 1fr; }
   .contact-form { grid-template-columns: 1fr; }
-  .map-wrap { height: 300px; }
+  .map-wrap { height: 520px; }
+  .map-card { left: .6rem; right: .6rem; bottom: .6rem; }
 }
 
 /* ---------- CTA final ---------- */
@@ -822,3 +828,45 @@ button { font: inherit; cursor: pointer; }
 }
 @media (max-width: 560px) { .article-pager { grid-template-columns: 1fr; } .pager-link.next { text-align: left; justify-items: start; } }
 .dialog-panel .lb-close { position: sticky; top: 0; float: right; margin: -.6rem -.6rem 0 .5rem; }
+.map-loading .ico { width: 20px; height: 20px; }
+
+/* ---------- Portada: mascotas animadas ---------- */
+.hero-frame.is-mascots { inset: 12% 0 0; }
+.hero-ring { position: absolute; inset: 9%; border-radius: 50%; border: 2px dashed rgba(255,255,255,.22); animation: ring-spin 40s linear infinite; }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+.hero-mascots { position: absolute; left: 50%; bottom: 0; height: 100%; aspect-ratio: 840 / 1095; transform: translateX(-50%); z-index: 1; pointer-events: none; }
+.hero-mascots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 100%; will-change: transform; filter: drop-shadow(0 18px 24px rgba(10,24,64,.35)); }
+.hero-mascots .m-front { transform-origin: 30% 100%; animation: m-hop 2.8s cubic-bezier(.45,0,.3,1) infinite; }
+.hero-mascots .m-back { transform-origin: 78% 100%; animation: m-sway 3.6s ease-in-out infinite; }
+@keyframes m-hop {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+  12% { transform: translateY(0) rotate(0deg) scale(1.02, .97); }
+  32% { transform: translateY(-5.5%) rotate(-2.5deg) scale(.99, 1.02); }
+  50% { transform: translateY(0) rotate(0deg) scale(1.015, .985); }
+  62% { transform: translateY(-1.5%) rotate(1.5deg); }
+  76% { transform: translateY(0) rotate(0deg); }
+}
+@keyframes m-sway {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(2.4deg) translateY(-1.5%); }
+  50% { transform: rotate(0deg) translateY(0); }
+  75% { transform: rotate(-1.6deg) translateY(-2.5%); }
+}
+.m-float { position: absolute; color: #fff; opacity: 0; animation: m-float 5s ease-in-out infinite; }
+.m-float svg { width: 100%; height: 100%; display: block; }
+.m-float.f1 { width: 34px; height: 34px; left: -2%; top: 30%; color: var(--royal); }
+.m-float.f2 { width: 28px; height: 28px; right: 2%; top: 12%; color: #e03a4b; animation-delay: 1.6s; }
+.m-float.f3 { width: 24px; height: 24px; left: 46%; top: -2%; color: var(--royal); animation-delay: 3.2s; }
+@keyframes m-float {
+  0% { opacity: 0; transform: translateY(16px) scale(.7) rotate(-10deg); }
+  20%, 70% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-40px) scale(1.05) rotate(12deg); }
+}
+.hero-visual .float-chip { z-index: 2; }
+@media (max-width: 960px) {
+  .hero-visual:has(.hero-mascots) { width: 86%; max-width: 400px; aspect-ratio: 1 / 1.02; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mascots img, .m-float, .hero-ring { animation: none !important; }
+  .m-float { opacity: .8; }
+}

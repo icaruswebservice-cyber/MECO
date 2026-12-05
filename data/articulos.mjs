@@ -18,7 +18,7 @@ export const ARTICULOS = [
     resumen: "Su cuerpo habla todo el tiempo. Aprende a leer las señales de un perro tranquilo, cómodo y con ganas de jugar.",
     categoria: "Comportamiento",
     lectura: 4,
-    cover: { icon: "heart", tone: "royal", image: null },
+    cover: { icon: "heart", tone: "royal", image: "public/assets/meco/dogs/tango-mora.webp", pos: "50% 45%" },
     intro:
       "Los perros no nos dicen con palabras cómo se sienten, pero su postura, sus orejas, su cola y su forma de moverse cuentan mucho. Aprender a observarlos es una de las formas más bonitas de cuidarlos.",
     secciones: [
@@ -58,7 +58,7 @@ export const ARTICULOS = [
     resumen: "Bostezos, lamidos, orejas hacia atrás… Reconocer el estrés a tiempo ayuda a evitar que se convierta en miedo o reactividad.",
     categoria: "Comportamiento",
     lectura: 5,
-    cover: { icon: "behavior", tone: "navy", image: null },
+    cover: { icon: "behavior", tone: "navy", image: "public/assets/meco/dogs/bozal.webp", pos: "50% 40%" },
     intro:
       "El estrés no siempre se ve como un ladrido o un gruñido. Muchas veces aparece en gestos pequeños que pasan desapercibidos. Reconocerlos nos permite darle espacio al perro y cambiar la situación antes de que escale.",
     secciones: [
@@ -98,7 +98,7 @@ export const ARTICULOS = [
     resumen: "Chocolate, uvas, cebolla, xilitol… Algunos alimentos de nuestra mesa pueden ser peligrosos para ellos.",
     categoria: "Alimentación",
     lectura: 5,
-    cover: { icon: "food", tone: "coral", image: null },
+    cover: { icon: "food", tone: "coral", image: "public/assets/meco/dogs/odin-comiendo.webp", pos: "50% 40%" },
     intro:
       "Compartir la comida es una forma de cariño, pero varios alimentos comunes en casa pueden causar desde malestar estomacal hasta intoxicaciones graves. Conocerlos es la mejor prevención.",
     secciones: [
@@ -138,7 +138,7 @@ export const ARTICULOS = [
     resumen: "Agua limpia y fresca siempre disponible, y más cuidado en los días de calor. Así ayudas a prevenir el golpe de calor.",
     categoria: "Alimentación",
     lectura: 4,
-    cover: { icon: "water", tone: "sky", image: null },
+    cover: { icon: "water", tone: "sky", image: "public/assets/meco/dogs/pastor-piscina.webp", pos: "50% 45%" },
     intro:
       "El agua es parte esencial de su bienestar diario. En una ciudad cálida como Cali, cuidar la hidratación y el calor es todavía más importante.",
     secciones: [
@@ -179,7 +179,7 @@ export const ARTICULOS = [
     resumen: "Cachorros, adultos y perros mayores necesitan controles distintos. Detectar a tiempo hace la diferencia.",
     categoria: "Salud",
     lectura: 4,
-    cover: { icon: "health", tone: "royal", image: null },
+    cover: { icon: "health", tone: "royal", image: "public/assets/meco/dogs/aslan.webp", pos: "50% 22%" },
     intro:
       "Las revisiones veterinarias no son solo para cuando el perro está enfermo. Los controles periódicos permiten detectar problemas antes de que se compliquen.",
     secciones: [
@@ -214,7 +214,7 @@ export const ARTICULOS = [
     resumen: "Cepillado según el tipo de pelo, baños con productos para perros, uñas, oídos y dientes: una rutina de cuidado completa.",
     categoria: "Cuidado e higiene",
     lectura: 5,
-    cover: { icon: "brush", tone: "sky", image: null },
+    cover: { icon: "brush", tone: "sky", image: "public/assets/meco/dogs/nala.webp", pos: "50% 45%" },
     intro:
       "El cuidado del pelaje es salud y es vínculo. Una rutina de aseo bien hecha mantiene la piel sana y es una oportunidad para revisar a tu perro de pies a cabeza.",
     secciones: [
@@ -259,7 +259,7 @@ export const ARTICULOS = [
     resumen: "Ejercicio, juego y retos mentales. Un perro activo es un perro más equilibrado, y no se trata solo de cansarlo.",
     categoria: "Actividad y bienestar emocional",
     lectura: 4,
-    cover: { icon: "agility", tone: "navy", image: null },
+    cover: { icon: "agility", tone: "navy", image: "public/assets/meco/dogs/equilibrio.webp", pos: "50% 40%" },
     intro:
       "La actividad diaria cuida su cuerpo y su mente. Pero cansar mucho a un perro no es lo mismo que tenerlo equilibrado: también necesita olfatear, explorar, pensar y descansar.",
     secciones: [
@@ -293,7 +293,7 @@ export const ARTICULOS = [
     resumen: "Vacunas, desparasitación, alimentación por etapas y una socialización temprana y positiva.",
     categoria: "Salud",
     lectura: 5,
-    cover: { icon: "puppy", tone: "coral", image: null },
+    cover: { icon: "puppy", tone: "coral", image: "public/assets/meco/dogs/odin-de-pie.webp", pos: "50% 22%" },
     intro:
       "Los primeros meses marcan su salud y su carácter para toda la vida. Es una etapa de mucho aprendizaje para el cachorro y para su familia.",
     secciones: [
@@ -333,7 +333,7 @@ export const ARTICULOS = [
     resumen: "Ellos no pueden decirnos qué les duele. Cambios en el apetito, la postura o el carácter pueden ser la pista.",
     categoria: "Salud",
     lectura: 4,
-    cover: { icon: "pulse", tone: "navy", image: null },
+    cover: { icon: "pulse", tone: "navy", image: "public/assets/meco/dogs/la-mona.webp", pos: "50% 60%" },
     intro:
       "Muchos perros esconden el dolor. Por eso es tan importante conocer su comportamiento normal y prestar atención a los cambios, incluso los pequeños.",
     secciones: [
@@ -376,7 +376,7 @@ export const ARTICULOS = [
     resumen: "Vacunas, control de parásitos, salud dental y chequeos: el amor también es prevenir.",
     categoria: "Salud",
     lectura: 5,
-    cover: { icon: "shield", tone: "royal", image: null },
+    cover: { icon: "shield", tone: "royal", image: "public/assets/meco/dogs/pastor-pelota.webp", pos: "50% 30%" },
     intro:
       "Prevenir es más sencillo, más seguro y casi siempre menos costoso que tratar. Un buen plan preventivo, hecho con tu veterinario, protege a tu perro y a tu familia.",
     secciones: [

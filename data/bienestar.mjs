@@ -9,7 +9,8 @@ export const BIENESTAR = [
     titulo: "Alimentación responsable",
     icon: "food",
     tone: "coral",
-    image: null,
+    image: "public/assets/meco/dogs/odin-comiendo.webp", // fotograma de un reel de MECO
+    imagePos: "50% 40%",
     descripcion: "Una dieta equilibrada, agua fresca siempre y atención a lo que nunca debe llegar a su plato.",
     puntos: [
       ["Dieta equilibrada", "Un alimento completo y de calidad, adecuado a su etapa de vida. Los premios y extras no deberían pasar del 10 % de lo que come al día (ASPCA)."],
@@ -26,7 +27,8 @@ export const BIENESTAR = [
     titulo: "Salud y prevención",
     icon: "shield",
     tone: "royal",
-    image: null,
+    image: "public/assets/meco/dogs/aslan.webp", // fotograma de un reel de MECO
+    imagePos: "50% 22%",
     descripcion: "Vacunas, desparasitación, chequeos y salud dental. Prevenir también es una forma de amar.",
     puntos: [
       ["Vacunación", "Las vacunas esenciales protegen contra moquillo, parvovirus y rabia; otras dependen del entorno y el estilo de vida (Manual Merck)."],
@@ -43,7 +45,8 @@ export const BIENESTAR = [
     titulo: "Cuidado e higiene",
     icon: "brush",
     tone: "sky",
-    image: null,
+    image: "public/assets/meco/dogs/pastor-piscina.webp", // fotograma de un reel de MECO
+    imagePos: "50% 45%",
     descripcion: "Cepillado, pelaje, oídos, uñas y baño con productos seguros. El aseo también es vínculo.",
     puntos: [
       ["Cepillado y pelaje", "Desde una vez por semana en pelo corto hasta todos los días en pelo largo (ASPCA)."],
@@ -60,7 +63,8 @@ export const BIENESTAR = [
     titulo: "Actividad física y bienestar emocional",
     icon: "agility",
     tone: "navy",
-    image: "public/assets/meco/services/agility.webp", // fotograma de un reel de MECO
+    image: "public/assets/meco/dogs/disco.webp", // fotograma de un reel de MECO
+    imagePos: "50% 40%",
     descripcion: "Paseos, juego, retos mentales, socialización y descanso, respetando los tiempos de cada perro.",
     puntos: [
       ["Paseos diarios", "Acceso diario a un espacio seguro para correr y explorar (RSPCA), en las horas frescas del día (AVMA)."],
@@ -78,6 +82,7 @@ export const BIENESTAR = [
     icon: "home",
     tone: "coral",
     image: "public/assets/meco/dogs/odin.webp", // fotograma de un reel de MECO
+    imagePos: "50% 35%",
     descripcion: "Identificación, esterilización informada, adopción responsable y protección frente al abandono.",
     puntos: [
       ["Identificación y seguridad", "Placa con datos y microchip ayudan a que un perro perdido vuelva a casa (ASPCA)."],

@@ -54,7 +54,7 @@ const coverHtml = (a, prefix, cls = "art-cover") => {
   const img = a.cover?.image && existsSync(join(ROOT, a.cover.image));
   return `<div class="${cls} tone-${esc(a.cover?.tone || "royal")}">${
     img
-      ? `<img src="${prefix}${esc(a.cover.image)}" alt="" loading="lazy" decoding="async">`
+      ? `<img src="${prefix}${esc(a.cover.image)}" alt="" loading="lazy" decoding="async"${a.cover.pos ? ` style="object-position:${esc(a.cover.pos)}"` : ""}>`
       : `<svg class="art-paw" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-paw"/></svg><svg class="art-ico" aria-hidden="true"><use href="#i-${esc(a.cover?.icon || "paw")}"/></svg>`
   }</div>`;
 };

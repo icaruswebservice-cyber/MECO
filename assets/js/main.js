@@ -48,7 +48,22 @@
 
   /* ---------------- Hero ---------------- */
   const heroImg = has(C.hero?.image) ? C.hero.image : refImage(C.hero?.contentRef, "full");
-  if (heroImg) {
+  const mascots = C.hero?.mascots;
+  if (mascots && has(mascots.front) && has(mascots.back)) {
+    // Las mascotas ilustradas de MECO, en dos capas que se mueven por separado
+    $(".hero-frame").innerHTML = `<span class="hero-ring" aria-hidden="true"></span>`;
+    $(".hero-frame").classList.add("is-mascots");
+    $(".hero-frame").insertAdjacentHTML(
+      "afterend",
+      `<div class="hero-mascots" role="img" aria-label="${esc(mascots.alt || C.brand?.name)}">
+        <img class="m-back" src="${esc(mascots.back)}" alt="" fetchpriority="high" decoding="async">
+        <img class="m-front" src="${esc(mascots.front)}" alt="" fetchpriority="high" decoding="async">
+        <span class="m-float f1" aria-hidden="true">${icon("paw", "")}</span>
+        <span class="m-float f2" aria-hidden="true">${icon("heart", "")}</span>
+        <span class="m-float f3" aria-hidden="true">${icon("paw", "")}</span>
+      </div>`
+    );
+  } else if (heroImg) {
     $(".hero-frame").innerHTML = `<img src="${esc(heroImg)}" alt="${esc(C.hero.imageAlt || C.brand?.name)}" fetchpriority="high" decoding="async">`;
   }
 
@@ -116,7 +131,7 @@
     .map((s) => {
       const img = has(s.image) ? s.image : refImage(s.contentRef);
       const media = img
-        ? `<img src="${esc(img)}" alt="${esc(s.name)} en MECO Mundo Canino" loading="lazy" decoding="async">`
+        ? `<img src="${esc(img)}" alt="${esc(s.name)} en MECO Mundo Canino" loading="lazy" decoding="async"${s.imagePos ? ` style="object-position:${esc(s.imagePos)}"` : ""}>`
         : `<span class="s-ico">${icon(s.icon || "paw")}</span>`;
       const price = has(s.price)
         ? `<p class="service-price">${esc(s.price)}${has(s.priceNote) ? ` <small>${esc(s.priceNote)}</small>` : ""}</p>`
@@ -145,7 +160,7 @@
   const artBySlug = (slug) => K.articulos.find((a) => a.slug === slug);
   $("#wb-grid").innerHTML = (K.bienestar || [])
     .map((b, i) => {
-      const img = has(b.image) ? `<div class="art-cover"><img src="${esc(b.image)}" alt="" loading="lazy"></div>` : artCover(b.icon, b.tone);
+      const img = has(b.image) ? `<div class="art-cover"><img src="${esc(b.image)}" alt="" loading="lazy"${b.imagePos ? ` style="object-position:${esc(b.imagePos)}"` : ""}></div>` : artCover(b.icon, b.tone);
       return `<article class="wb-card${i === 0 ? " wb-feature" : ""}">
         ${img}
         <div class="wb-body-card">
@@ -274,7 +289,7 @@
     .slice(0, 6)
     .map((a) => `<article class="art-card">
         <a href="mundo-canino/${esc(a.slug)}/" class="art-card-link">
-          ${a.cover?.image ? `<div class="art-cover"><img src="${esc(a.cover.image)}" alt="" loading="lazy"></div>` : artCover(a.cover?.icon, a.cover?.tone)}
+          ${a.cover?.image ? `<div class="art-cover"><img src="${esc(a.cover.image)}" alt="" loading="lazy"${a.cover.pos ? ` style="object-position:${esc(a.cover.pos)}"` : ""}></div>` : artCover(a.cover?.icon, a.cover?.tone)}
           <div class="art-card-body">
             <span class="art-cat">${esc(a.categoria)} · ${a.lectura} min</span>
             <h3>${esc(a.titulo)}</h3>
@@ -382,15 +397,38 @@
       : `<p>Escríbenos por WhatsApp para confirmar horarios de ingreso y recogida.</p>`
   }${has(ct.hoursNote) ? `<p>${esc(ct.hoursNote)}</p>` : ""}`;
 
-  const mapBtn = $("#map-load");
-  if (has(ct.mapsQuery)) {
-    $("span", mapBtn).insertAdjacentHTML("afterend", `<small>${esc(addrText || ct.mapsQuery)}</small>`);
-    mapBtn.addEventListener("click", () => {
-      $("#map-wrap").innerHTML = `<iframe title="Mapa de ubicación de MECO Mundo Canino" src="https://www.google.com/maps?q=${encodeURIComponent(
-        ct.mapsQuery
-      )}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
-    });
-  } else $("#map-wrap").hidden = true;
+  // Mapa: pin exacto (geo) y enlaces a Google Maps. El iframe se carga al acercarse.
+  const geo = ct.geo && ct.geo.lat && ct.geo.lng ? `${ct.geo.lat},${ct.geo.lng}` : null;
+  const mapQ = geo || ct.mapsQuery;
+  const mapWrap = $("#map-wrap");
+  if (has(mapQ)) {
+    const openUrl = has(ct.mapsLink) ? ct.mapsLink : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQ)}`;
+    const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQ)}`;
+    mapWrap.innerHTML = `
+      <div class="map-frame" id="map-frame"><span class="map-loading">${icon("pin")} Cargando mapa…</span></div>
+      <div class="map-card">
+        <span class="map-pin">${icon("pin")}</span>
+        <div>
+          <strong>${esc(C.brand?.name || "MECO Mundo Canino")}</strong>
+          <span>${esc([addr.street, addr.neighborhood, addr.city].filter(has).join(", "))}</span>
+        </div>
+        <div class="map-actions">
+          <a class="btn btn-primary btn-sm" href="${esc(openUrl)}" target="_blank" rel="noopener">${icon("ext")} Abrir en Google Maps</a>
+          <a class="btn btn-ghost btn-sm" href="${esc(dirUrl)}" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>`;
+    const loadMap = () => {
+      $("#map-frame").innerHTML = `<iframe title="Mapa: ubicación de MECO Mundo Canino" src="https://www.google.com/maps?q=${encodeURIComponent(
+        mapQ
+      )}&z=17&hl=es&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+    };
+    if ("IntersectionObserver" in window) {
+      const mo = new IntersectionObserver((en) => {
+        if (en.some((e) => e.isIntersecting)) { mo.disconnect(); loadMap(); }
+      }, { rootMargin: "400px" });
+      mo.observe(mapWrap);
+    } else loadMap();
+  } else mapWrap.hidden = true;
 
   /* ---------------- Formulario ---------------- */
   const form = $("#contact-form");
@@ -511,6 +549,8 @@
     description: document.querySelector('meta[name="description"]').content,
     areaServed: { "@type": "City", name: addr.city || "Cali" },
     address: { "@type": "PostalAddress", ...(has(addr.street) && { streetAddress: addr.street }), addressLocality: addr.city, addressRegion: addr.region, addressCountry: addr.country },
+    ...(ct.geo?.lat && { geo: { "@type": "GeoCoordinates", latitude: ct.geo.lat, longitude: ct.geo.lng } }),
+    ...(has(ct.mapsLink) && { hasMap: ct.mapsLink }),
     ...(has(ct.phone) && { telephone: ct.phone }),
     ...(has(ct.email) && { email: ct.email }),
     ...(siteUrl && { url: siteUrl + "/" }),

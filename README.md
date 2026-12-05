@@ -70,10 +70,10 @@ Un campo vacío (`""` o `null`) se trata como pendiente y el sitio lo oculta o m
 |---|---|---|
 | Número de WhatsApp | `contact.whatsapp` | Confirmado: MECO lo publica como "Reserva por WhatsApp 3105558484". |
 | Logotipo original | `brand.logo` | Provisional: recorte de 516 px de la portada de un reel (`public/assets/meco/logo/`). Falta el archivo original en alta. |
-| Foto principal (hero) | `hero.image` | Provisional: recorte de la foto de la piscina del carrusel DcwGyGeoMxu |
+| Foto principal (hero) | `hero.mascots` / `hero.image` | Mascotas ilustradas de MECO animadas (recorte del carrusel DcwGyGeoMxu). La foto de la piscina queda como alternativa. |
 | Fotos y videos del Instagram | `public/assets/meco/` vía `scripts/import_media.py` | 10 de 12 importadas. Faltan `meco_Dce9ZNghHV9_1.webp` (foto de Evert) y `meco_Dce8swPhMPu_1.webp` |
 | Tarifas | `services[].price` | Pendiente (están en la historia destacada "TARIFAS" de Instagram) |
-| Dirección exacta y enlace de Google Maps | `contact.address.street`, `contact.mapsQuery`, `contact.mapsLink` | Pendiente (hoy: La Reforma, Cali) |
+| Dirección exacta y enlace de Google Maps | `contact.address`, `contact.geo`, `contact.mapsLink` | Tomados de la ficha de Google Maps del negocio (Vía La Reforma, Callejón Los Yarumos, Casa 5). Confirmar. |
 | Horarios | `contact.hours` | Pendiente |
 | Correo electrónico | `contact.email` | Pendiente |
 | Historia de la marca | `about.story` | Pendiente |

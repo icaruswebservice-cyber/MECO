@@ -56,18 +56,19 @@ window.MECO_CONFIG = {
     phone: "+573105558484",
     instagram: "meco_mundo_canino",
     email: "", // PENDIENTE
-    // Zona confirmada en Instagram: "La Reforma - Cali". Dirección exacta PENDIENTE.
+    // Dirección de la ficha de Google Maps del negocio (mismo teléfono que en Instagram).
     address: {
-      street: "", // PENDIENTE: dirección exacta
+      street: "Vía La Reforma, Callejón Los Yarumos, Casa 5",
       neighborhood: "La Reforma",
       city: "Cali",
       region: "Valle del Cauca",
       country: "CO",
     },
-    // Consulta para el mapa. Cuando tengas la dirección exacta o el enlace de
-    // Google Maps del negocio, cámbialo aquí para que el pin sea preciso.
-    mapsQuery: "La Reforma, Cali, Valle del Cauca, Colombia",
-    mapsLink: "", // PENDIENTE: enlace "Compartir" de Google Maps del negocio
+    // Punto exacto de la ficha de Google Maps (Plus Code 9CXH+QW Cali).
+    geo: { lat: 3.3994372, lng: -76.5701901 },
+    mapsQuery: "MECO Mundo Canino, Vía La Reforma, Cali",
+    // Abre la ficha del negocio en Google Maps (app o web)
+    mapsLink: "https://maps.google.com/?cid=5464574567282099480",
     // Horarios de atención. PENDIENTE. Ejemplo de formato:
     // [{ days: "Lunes a viernes", hours: "7:00 a. m. – 6:00 p. m." }]
     hours: [],
@@ -99,8 +100,14 @@ window.MECO_CONFIG = {
     // Frase publicada por MECO: "Un segundo hogar para tu mejor amigo."
     lead:
       "En MECO Mundo Canino tu perro disfruta de juego, socialización, entrenamiento y acompañamiento 24/7 en un ambiente seguro, respetuoso y lleno de amor, en La Reforma, Cali.",
-    // Recorte de la foto de la piscina publicada en el carrusel DcwGyGeoMxu (foto 4).
-    // Para cambiarla, pon aquí la ruta de otra foto propia (vertical 4:5, mín. 1000 px).
+    // Mascotas ilustradas de MECO (recortadas de la foto 1 del carrusel DcwGyGeoMxu),
+    // en dos capas animadas. Pon mascots: null para usar la foto de "image".
+    mascots: {
+      back: "public/assets/meco/branding/mascota-cocker.webp",
+      front: "public/assets/meco/branding/mascota-pit.webp",
+      alt: "Las dos mascotas de MECO Mundo Canino, felices y en movimiento",
+    },
+    // Foto alternativa (recorte de la foto de la piscina del carrusel DcwGyGeoMxu).
     image: "public/assets/meco/banners/hero-piscina.webp",
     // Mientras no haya foto propia, se usa esta foto del Instagram si ya fue importada
     // (id de publicación y número de foto en data/meco-content.json).
@@ -147,6 +154,7 @@ window.MECO_CONFIG = {
     images: [
       { src: "public/assets/meco/services/patio-instalaciones.webp", alt: "Zona techada de MECO con obstáculos de agility y césped" },
       { src: "public/assets/meco/dogs/guarderia-amigos.webp", alt: "Dos perros de la guardería de MECO" },
+      { src: "public/assets/meco/banners/hero-piscina.webp", alt: "Integrante del equipo de MECO con un perro en la piscina" },
     ],
   },
 
@@ -178,6 +186,7 @@ window.MECO_CONFIG = {
       features: ["Acompañamiento 24/7", "Piscina y patio", "Socialización y juego"],
       price: null,
       image: "public/assets/meco/services/hotel.webp", // recorte de una publicación de MECO
+      imagePos: "50% 55%", // encuadre (object-position)
       contentRef: { id: "DcTnQ1HguSJ", index: 0 }, // portada del reel relacionado
       featured: true,
     },
@@ -191,6 +200,7 @@ window.MECO_CONFIG = {
       features: ["Juego y ejercicio", "Socialización", "Entrenamiento"],
       price: null,
       image: "public/assets/meco/services/guarderia.webp", // recorte de una publicación de MECO
+      imagePos: "50% 30%", // encuadre (object-position)
       contentRef: { id: "DdhC2csM_Kf", index: 0 }, // portada del reel relacionado
     },
     {
@@ -203,6 +213,7 @@ window.MECO_CONFIG = {
       features: ["Planes personalizados", "Trabajo con la familia", "Refuerzo del vínculo"],
       price: null,
       image: "public/assets/meco/services/adiestramiento.webp", // recorte de una publicación de MECO
+      imagePos: "50% 25%", // encuadre (object-position)
       contentRef: { id: "DdMVAj5TBvi", index: 0 }, // portada del reel relacionado
     },
     {
@@ -215,6 +226,7 @@ window.MECO_CONFIG = {
       features: ["Diagnóstico conductual", "Desensibilización", "Seguimiento de resultados"],
       price: null,
       image: "public/assets/meco/services/conducta.webp", // recorte de una publicación de MECO
+      imagePos: "50% 35%", // encuadre (object-position)
       contentRef: { id: "DcWaFKaOEIT", index: 0 }, // portada del reel relacionado
     },
     {
@@ -226,7 +238,8 @@ window.MECO_CONFIG = {
         "Ejercicios que trabajan equilibrio, coordinación, concentración, confianza y control corporal. Porque entrenar también es jugar, explorar y superar nuevos retos.",
       features: ["Equilibrio y coordinación", "Concentración", "Confianza"],
       price: null,
-      image: "public/assets/meco/services/agility.webp", // recorte de una publicación de MECO
+      image: "public/assets/meco/dogs/equilibrio.webp", // recorte de una publicación de MECO
+      imagePos: "50% 25%", // encuadre (object-position)
       contentRef: { id: "DcbqWgJBJ1E", index: 0 }, // portada del reel relacionado
     },
   ],
