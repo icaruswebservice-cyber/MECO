@@ -1,0 +1,10 @@
+{
+  "name": "MECO Mundo Canino",
+  "short_name": "MECO",
+  "lang": "es-CO",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#f7f4ee",
+  "theme_color": "#0f1c4d",
+  "icons": [{ "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MECO Mundo Canino | Hotel y Guardería Canina en Cali</title>
+  <meta name="description" content="MECO Mundo Canino: hotel y guardería canina en La Reforma, Cali. Patio, piscina, agility y gimnasio. Adiestramiento, educación canina y modificación de conducta. Escríbenos por WhatsApp." />
+  <meta name="theme-color" content="#0f1c4d" />
+  <meta name="robots" content="index, follow" />
+  <!-- Google Search Console: pega aquí la etiqueta de verificación cuando la tengas, por ejemplo:
+  <meta name="google-site-verification" content="TU_CODIGO" /> -->
+
+  <!-- Open Graph / redes sociales (la URL y la imagen se completan desde config.js) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="MECO Mundo Canino" />
+  <meta property="og:title" content="MECO Mundo Canino | Hotel y Guardería Canina en Cali" />
+  <meta property="og:description" content="Un segundo hogar para tu mejor amigo. Hotel, guardería, adiestramiento y bienestar canino en La Reforma, Cali." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MECO Mundo Canino | Hotel y Guardería Canina en Cali" />
+  <meta name="twitter:description" content="Un segundo hogar para tu mejor amigo. Hotel, guardería, adiestramiento y bienestar canino en Cali." />
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="MECO Mundo Canino, ir al inicio" data-logo>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><use href="#i-paw" /></svg>
+        </span>
+        <span class="brand-text"><strong>MECO</strong><small>Mundo Canino</small></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a class="btn btn-wa btn-sm nav-wa" data-wa="header" href="#contacto" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
+          Contactar por WhatsApp
+        </a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="reveal">
+            <span class="hero-brand eyebrow">MECO Mundo Canino</span>
+            <span class="hero-title" data-text="hero.title">Un segundo hogar para tu mejor amigo</span>
+          </h1>
+          <p class="lead reveal" data-text="hero.lead"></p>
+          <div class="hero-ctas reveal">
+            <a class="btn btn-primary btn-lg" href="#servicios">Conoce nuestros servicios</a>
+            <a class="btn btn-wa btn-lg" data-wa="hero" href="#contacto" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
+              Hablar por WhatsApp
+            </a>
+          </div>
+          <ul class="hero-facts reveal" aria-label="Instalaciones">
+            <li>Patio</li><li>Piscina</li><li>Agility</li><li>Gimnasio</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" data-hero-visual>
+          <div class="hero-frame">
+            <!-- Se reemplaza por la foto protagonista definida en config.hero.image -->
+            <div class="hero-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 200 200" class="hero-paw"><use href="#i-paw" /></svg>
+            </div>
+          </div>
+          <div class="float-chip chip-a"><span aria-hidden="true">💙</span> Acompañamiento 24/7</div>
+          <div class="float-chip chip-b"><span aria-hidden="true">📍</span> La Reforma · Cali</div>
+          <div class="float-chip chip-c"><span aria-hidden="true">🏊</span> Piscina y agility</div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#nosotros" aria-label="Bajar a Nosotros"><span></span></a>
+    </section>
+
+    <!-- Promociones (solo si hay activas en config) -->
+    <div class="promo-bar" id="promo" hidden></div>
+
+    <!-- ================= NOSOTROS ================= -->
+    <section class="section about" id="nosotros" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Nosotros</p>
+          <h2 id="about-title">Bienestar canino <em>con propósito</em></h2>
+          <p class="section-lead">Más que un hotel canino: una experiencia pensada para el bienestar de tu perro, en un ambiente seguro, respetuoso y lleno de amor.</p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-media reveal" id="about-media"></div>
+          <div class="about-copy">
+            <article class="about-block reveal" id="about-story" hidden>
+              <h3>Nuestra historia</h3>
+              <p></p>
+            </article>
+            <article class="about-block reveal">
+              <h3>Filosofía</h3>
+              <p data-text="about.philosophy"></p>
+            </article>
+            <article class="about-block reveal">
+              <h3>Misión</h3>
+              <p data-text="about.mission"></p>
+            </article>
+            <ul class="check-list reveal" id="differentiators" aria-label="Lo que nos diferencia"></ul>
+          </div>
+        </div>
+
+        <div class="values reveal-group" id="values" aria-label="Nuestros valores"></div>
+
+        <div class="facilities reveal-group" id="facilities" aria-label="Instalaciones"></div>
+
+        <div class="team" id="team-wrap">
+          <h3 class="team-title reveal">Nuestro equipo</h3>
+          <div class="team-grid reveal-group" id="team"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS ================= -->
+    <section class="section services" id="servicios" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Servicios</p>
+          <h2 id="services-title">Todo lo que tu perro necesita <em>para ser feliz</em></h2>
+          <p class="section-lead">Educación, adiestramiento, guardería y hotel, con planes pensados para cada perro y su familia.</p>
+        </header>
+        <div class="services-grid reveal-group" id="services-grid"></div>
+        <p class="services-note reveal" id="price-note">Tarifas y disponibilidad: consúltalas directamente con nosotros por WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- ================= GALERÍA ================= -->
+    <section class="section gallery" id="galeria" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Galería</p>
+          <h2 id="gallery-title">Colitas felices, <em>todos los días</em></h2>
+          <p class="section-lead">Juegos, socialización, entrenamiento y mucha diversión. Así se vive un día en MECO.</p>
+        </header>
+        <div class="gallery-filters reveal" role="group" aria-label="Filtrar galería" id="gallery-filters"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <div class="gallery-ctas reveal">
+          <a class="btn btn-ghost" data-instagram href="#" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-ig" /></svg> Ver más en Instagram
+          </a>
+          <a class="btn btn-wa" data-wa="gallery" href="#contacto" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg> Quiero que mi perro viva esto
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIOS ================= -->
+    <section class="section testimonials" id="testimonios" aria-labelledby="testi-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Testimonios</p>
+          <h2 id="testi-title">Familias que <em>confían en nosotros</em></h2>
+        </header>
+        <div class="testi-grid reveal-group" id="testi-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section class="section contact" id="contacto" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Contacto</p>
+          <h2 id="contact-title">Reserva su próxima <em>aventura</em></h2>
+          <p class="section-lead">Cuéntanos sobre tu perro y te respondemos con la información, tarifas y disponibilidad.</p>
+        </header>
+
+        <div class="contact-grid">
+          <aside class="contact-info reveal">
+            <a class="contact-wa-card" data-wa="general" href="#" target="_blank" rel="noopener">
+              <span class="cw-ico"><svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg></span>
+              <span><small>Respuesta directa</small><strong>Escríbenos por WhatsApp</strong></span>
+              <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <ul class="contact-list" id="contact-list"></ul>
+            <div class="hours" id="hours"></div>
+          </aside>
+
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="field">
+              <label for="f-name">Tu nombre <span aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" />
+              <p class="field-error" id="e-name" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Teléfono <span aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej: 300 123 4567" />
+              <p class="field-error" id="e-phone" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-pet">Nombre de tu mascota <span aria-hidden="true">*</span></label>
+              <input id="f-pet" name="pet" type="text" required maxlength="60" />
+              <p class="field-error" id="e-pet" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-type">Tipo de consulta <span aria-hidden="true">*</span></label>
+              <select id="f-type" name="type" required>
+                <option value="">Selecciona una opción</option>
+              </select>
+              <p class="field-error" id="e-type" aria-live="polite"></p>
+            </div>
+            <div class="field field-full">
+              <label for="f-msg">Mensaje <span aria-hidden="true">*</span></label>
+              <textarea id="f-msg" name="message" rows="4" required minlength="10" maxlength="1000" placeholder="Cuéntanos sobre tu perro: edad, raza, fechas, lo que necesitas…"></textarea>
+              <p class="field-error" id="e-msg" aria-live="polite"></p>
+            </div>
+            <!-- Campo trampa contra spam (oculto para personas) -->
+            <div class="hp" aria-hidden="true"><label>No llenar <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <div class="form-foot field-full">
+              <button class="btn btn-primary btn-lg" type="submit" id="f-submit">
+                <span class="btn-label">Enviar solicitud</span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+              <p class="form-hint" id="form-hint"></p>
+            </div>
+            <div class="form-status field-full" id="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+
+        <div class="map-wrap reveal" id="map-wrap">
+          <button class="map-load" type="button" id="map-load">
+            <svg class="ico" aria-hidden="true"><use href="#i-pin" /></svg>
+            <span>Ver mapa de ubicación</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA FINAL ================= -->
+    <section class="final-cta" aria-labelledby="cta-title">
+      <div class="container final-cta-inner reveal">
+        <h2 id="cta-title">¿Quieres que tu peludito sea parte de nuestra familia?</h2>
+        <p>¡Te esperamos! Escríbenos y resolvemos todas tus dudas.</p>
+        <a class="btn btn-wa btn-lg" data-wa="footer" href="#contacto" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg> Hablar por WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-light" href="#inicio" aria-label="MECO Mundo Canino, ir al inicio">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-paw" /></svg></span>
+          <span class="brand-text"><strong>MECO</strong><small>Mundo Canino</small></span>
+        </a>
+        <p class="footer-tag">Educación · Adiestramiento · Bienestar canino</p>
+      </div>
+      <nav aria-label="Enlaces del pie de página">
+        <ul class="footer-links">
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="footer-social">
+        <a data-instagram href="#" target="_blank" rel="noopener" aria-label="Instagram de MECO Mundo Canino">
+          <svg class="ico" aria-hidden="true"><use href="#i-ig" /></svg>
+        </a>
+        <a data-wa="footer" href="#contacto" target="_blank" rel="noopener" aria-label="WhatsApp de MECO Mundo Canino">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> MECO Mundo Canino · Cali, Colombia</p>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a class="wa-float" data-wa="floating" href="#contacto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
+    <span class="wa-float-label">¿Hablamos?</span>
+  </a>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" hidden>
+    <button class="lb-close" type="button" aria-label="Cerrar">×</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Anterior">‹</button>
+    <figure class="lb-figure"><div class="lb-media"></div><figcaption></figcaption></figure>
+    <button class="lb-nav lb-next" type="button" aria-label="Siguiente">›</button>
+  </div>
+
+  <noscript>
+    <div class="noscript">Para ver servicios y galería activa JavaScript, o escríbenos en Instagram: @meco_mundo_canino</div>
+  </noscript>
+
+  <!-- Iconos SVG -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-paw" viewBox="0 0 48 48"><g fill="currentColor"><ellipse cx="24" cy="32" rx="10" ry="8.5"/><ellipse cx="11" cy="21" rx="4.2" ry="5.4" transform="rotate(-18 11 21)"/><ellipse cx="37" cy="21" rx="4.2" ry="5.4" transform="rotate(18 37 21)"/><ellipse cx="18.5" cy="12.5" rx="4.2" ry="5.6" transform="rotate(-6 18.5 12.5)"/><ellipse cx="29.5" cy="12.5" rx="4.2" ry="5.6" transform="rotate(6 29.5 12.5)"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7.5 2.75h9a4.75 4.75 0 0 1 4.75 4.75v9a4.75 4.75 0 0 1-4.75 4.75h-9A4.75 4.75 0 0 1 2.75 16.5v-9A4.75 4.75 0 0 1 7.5 2.75Z"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.1-7-11.5a7 7 0 1 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 5.4 5.4l1.3-2 4 1.6V17a3 3 0 0 1-3 3A15.5 15.5 0 0 1 2 6.5a3 3 0 0 1 3-3Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.2 4L19 7"/></symbol>
+    <!-- Servicios / instalaciones -->
+    <symbol id="i-hotel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9.5 20.5V15a2.5 2.5 0 0 1 5 0v5.5"/></symbol>
+    <symbol id="i-daycare" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+    <symbol id="i-training" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-behavior" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></symbol>
+    <symbol id="i-agility" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 20V9m16 11V9M4 12h16M7 6.5 12 3l5 3.5"/></symbol>
+    <symbol id="i-patio" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3c3.5 2.3 5 5.2 5 8a5 5 0 0 1-10 0c0-2.8 1.5-5.7 5-8Zm0 13v5M8 21h8"/></symbol>
+    <symbol id="i-pool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2.5 16c1.6 0 1.6 1.3 3.2 1.3S7.3 16 8.9 16s1.6 1.3 3.1 1.3S13.6 16 15.2 16s1.6 1.3 3.1 1.3S19.9 16 21.5 16M2.5 20c1.6 0 1.6 1.3 3.2 1.3S7.3 20 8.9 20s1.6 1.3 3.1 1.3S13.6 20 15.2 20s1.6 1.3 3.1 1.3S19.9 20 21.5 20M8 13V5a2 2 0 0 1 4 0m4 8V5a2 2 0 0 0-4 0M8 9h8"/></symbol>
+    <symbol id="i-gym" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6.5 7v10M4 9.5v5M17.5 7v10M20 9.5v5M6.5 12h11"/></symbol>
+  </svg>
+</body>
+</html>

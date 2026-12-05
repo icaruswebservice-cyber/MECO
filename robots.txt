@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# PENDIENTE: reemplaza TU-DOMINIO.com por el dominio definitivo
+Sitemap: https://TU-DOMINIO.com/sitemap.xml
