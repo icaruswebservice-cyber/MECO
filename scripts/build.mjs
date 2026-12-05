@@ -24,7 +24,8 @@ const media = JSON.parse(readFileSync(join(ROOT, "data/meco-content.json"), "utf
 const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(join(ROOT, "assets/js/config.js"), "utf8"), sandbox);
 const CONFIG = sandbox.window.MECO_CONFIG;
-const SITE = (CONFIG.site?.url || "").replace(/\/$/, "");
+// Dominio: config.js, o en Render la variable SITE_URL / RENDER_EXTERNAL_URL
+const SITE = (CONFIG.site?.url || process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || "").replace(/\/$/, "");
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -345,6 +346,10 @@ ${urls.map((u) => `  <url><loc>${base}${u}</loc><lastmod>${FECHA_REVISION}</last
 </urlset>
 `;
   writeFileSync(join(ROOT, "sitemap.xml"), xml);
+  writeFileSync(
+    join(ROOT, "robots.txt"),
+    `User-agent: *\nAllow: /\n\n${SITE ? "" : "# PENDIENTE: define site.url en assets/js/config.js (o SITE_URL en Render)\n"}Sitemap: ${base}/sitemap.xml\n`
+  );
 }
 
 console.log(`OK: ${ARTICULOS.length} artículos, ${BIENESTAR.length} temas de bienestar, ${media.items.length} publicaciones de Instagram.`);

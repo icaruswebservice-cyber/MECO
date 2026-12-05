@@ -115,3 +115,14 @@ Settings → Pages → Source: "Deploy from a branch" → `main` / root. Despué
 - `public/assets/meco/reels/` guarda las versiones web de los reels (H.264, 960 px de alto, `faststart`), unos 22 MB en total.
 - Los videos originales que copia `import_media.py` en `public/assets/meco/instagram/*.mp4` están en `.gitignore`: se conservan en el equipo, no en el repositorio.
 - Los recortes de portada, servicios y Nosotros (`banners/`, `services/`, `dogs/`) salen de fotos y fotogramas de publicaciones de MECO; se pueden reemplazar por fotos propias cambiando la ruta en `config.js` o `data/bienestar.mjs`.
+
+## Publicar en Render
+
+El repositorio incluye `render.yaml` (Blueprint de Render) para publicarlo como **sitio estático**:
+
+- Comando de compilación: `node scripts/build.mjs && node scripts/dist.mjs`
+- Carpeta publicada: `dist/` (solo archivos públicos; sin `data/`, `scripts/` ni los videos originales)
+- Rama: `main`
+
+Pasos: en Render, **New > Blueprint**, conecta GitHub, elige este repositorio y confirma. Cada `push` a `main` vuelve a publicar el sitio.
+Con dominio propio, ponlo en `site.url` de `assets/js/config.js` (o en la variable de entorno `SITE_URL` en Render) para que el sitemap, `robots.txt` y las etiquetas canónicas lo usen. Si no hay ninguno, se usa la dirección `.onrender.com` que asigna Render.
