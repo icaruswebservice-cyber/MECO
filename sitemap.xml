@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PENDIENTE: define site.url en assets/js/config.js y vuelve a ejecutar node scripts/build.mjs -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://TU-DOMINIO.com/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/como-saber-si-mi-perro-esta-feliz/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/senales-de-estres-en-perros/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/alimentos-que-un-perro-no-debe-comer/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/por-que-es-importante-la-hidratacion/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/cada-cuanto-necesita-un-perro-una-revision-veterinaria/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/como-cuidar-correctamente-el-pelaje/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/como-ayudar-a-un-perro-a-mantenerse-activo/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/que-necesita-un-cachorro-en-sus-primeros-meses/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/como-reconocer-senales-de-dolor/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://TU-DOMINIO.com/mundo-canino/por-que-es-importante-la-prevencion-veterinaria/</loc><lastmod>2026-12-05</lastmod></url>
+</urlset>

@@ -1,0 +1,3 @@
+# Videos originales de Instagram: se guardan fuera de git (las versiones web están en reels/)
+public/assets/meco/instagram/*.mp4
+dist/

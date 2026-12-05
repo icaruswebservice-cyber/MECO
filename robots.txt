@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# PENDIENTE: define site.url en assets/js/config.js (o SITE_URL en Render)
+Sitemap: https://TU-DOMINIO.com/sitemap.xml

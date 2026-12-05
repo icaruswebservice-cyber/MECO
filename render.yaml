@@ -1,0 +1,23 @@
+# Render Blueprint: sitio estático de MECO Mundo Canino
+# Render > New > Blueprint > elige este repositorio.
+services:
+  - type: web
+    name: meco-mundo-canino
+    runtime: static
+    branch: main
+    buildCommand: node scripts/build.mjs && node scripts/dist.mjs
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /public/assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=3600
