@@ -405,27 +405,33 @@
     const openUrl = has(ct.mapsLink) ? ct.mapsLink : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQ)}`;
     const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQ)}`;
     mapWrap.innerHTML = `
-      <div class="map-frame" id="map-frame"><span class="map-loading">${icon("pin")} Cargando mapa…</span></div>
-      <div class="map-card">
-        <span class="map-pin">${icon("pin")}</span>
-        <div>
-          <strong>${esc(C.brand?.name || "MECO Mundo Canino")}</strong>
-          <span>${esc([addr.street, addr.neighborhood, addr.city].filter(has).join(", "))}</span>
-        </div>
-        <div class="map-actions">
-          <a class="btn btn-primary btn-sm" href="${esc(openUrl)}" target="_blank" rel="noopener">${icon("ext")} Abrir en Google Maps</a>
-          <a class="btn btn-ghost btn-sm" href="${esc(dirUrl)}" target="_blank" rel="noopener">Cómo llegar</a>
+      <div class="map-frame" id="map-frame">
+        <a class="map-fallback" href="${esc(openUrl)}" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps">
+          <span class="map-fallback-pin">${icon("pin")}</span>
+          <strong>Ver la ubicación en Google Maps</strong>
+          <span>${esc(addrText)}</span>
+        </a>
+      </div>
+      <div class="container map-overlay">
+        <div class="map-card">
+          <p class="eyebrow">Ubicación</p>
+          <h2 id="map-title">Encuéntranos en <em>La Reforma</em></h2>
+          <p class="map-addr">${icon("pin")} <span>${esc(addrText)}</span></p>
+          <div class="map-actions">
+            <a class="btn btn-primary" href="${esc(openUrl)}" target="_blank" rel="noopener">${icon("ext")} Abrir en Google Maps</a>
+            <a class="btn btn-ghost" href="${esc(dirUrl)}" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
         </div>
       </div>`;
     const loadMap = () => {
-      $("#map-frame").innerHTML = `<iframe title="Mapa: ubicación de MECO Mundo Canino" src="https://www.google.com/maps?q=${encodeURIComponent(
+      $("#map-frame").insertAdjacentHTML("beforeend", `<iframe title="Mapa: ubicación de MECO Mundo Canino" src="https://www.google.com/maps?q=${encodeURIComponent(
         mapQ
-      )}&z=17&hl=es&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+      )}&z=17&hl=es&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`);
     };
     if ("IntersectionObserver" in window) {
       const mo = new IntersectionObserver((en) => {
         if (en.some((e) => e.isIntersecting)) { mo.disconnect(); loadMap(); }
-      }, { rootMargin: "400px" });
+      }, { rootMargin: "800px" });
       mo.observe(mapWrap);
     } else loadMap();
   } else mapWrap.hidden = true;
