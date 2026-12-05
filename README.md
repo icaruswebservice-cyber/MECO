@@ -7,14 +7,49 @@ Sitio estático (HTML, CSS y JavaScript sin dependencias ni paso de compilación
 ## Estructura
 
 ```
-index.html            Página principal (estructura y SEO)
-404.html              Página de error
-assets/js/config.js   ← DATOS DEL NEGOCIO (lo único que normalmente se edita)
-assets/js/main.js     Lógica: render de secciones, WhatsApp, formulario, galería, animaciones
-assets/css/styles.css Estilos
-assets/img/           Imágenes (favicon, servicios/, galeria/, equipo/, testimonios/)
-robots.txt, sitemap.xml, site.webmanifest
+index.html                 Página principal
+mundo-canino/              Centro de conocimiento "El Mundo Canino" (generado)
+404.html                   Página de error
+assets/js/config.js        ← DATOS DEL NEGOCIO (contacto, servicios, precios, horarios…)
+assets/js/common.js        Funciones comunes: iconos, WhatsApp, menú, animaciones, diálogos
+assets/js/main.js          Página principal: secciones, galería, visor, formulario
+assets/js/content.js       Generado por scripts/build.mjs (no editar)
+assets/css/styles.css      Estilos
+data/meco-content.json     Contenido recopilado del Instagram (fotos, carruseles, reels)
+data/articulos.mjs         Artículos de "El Mundo Canino"
+data/bienestar.mjs         Temas de "Mucho más que cuidarlos, es entenderlos" y mensajes destacados
+data/fuentes.mjs           Fuentes veterinarias consultadas (con enlace directo)
+public/assets/meco/        Multimedia de la marca: logo, branding, dogs, services, products,
+                           gallery, instagram (originales), videos, reels, banners, icons
+scripts/build.mjs          Genera content.js, las páginas de artículos y sitemap.xml
+scripts/import_media.py    Importa y optimiza las fotos y videos descargados del Instagram
 ```
+
+## Flujo de trabajo
+
+1. Edita `assets/js/config.js` o los archivos de `data/`.
+2. Ejecuta `node scripts/build.mjs` (sin dependencias).
+3. Publica.
+
+## Fotos y videos del Instagram
+
+`data/meco-content.json` registra las 12 publicaciones públicas del perfil (20 fotos contando carruseles y 9 reels) con su texto, fecha y enlace original. Mientras un archivo no está en el proyecto (`"available": false`), la galería abre la **inserción oficial de Instagram** de esa publicación.
+
+Para incorporar los archivos originales (descargados como `meco_<código>_<n>.webp/.mp4`):
+
+```bash
+pip install pillow          # una sola vez; ffmpeg es opcional para recomprimir videos
+python3 scripts/import_media.py RUTA/A/LA/CARPETA
+node scripts/build.mjs
+```
+
+El script guarda los originales en `public/assets/meco/instagram/`, crea versiones WebP optimizadas y miniaturas en `gallery/`, copia los reels a `reels/` con póster y miniatura, y marca cada publicación como disponible. Los videos se reproducen solo cuando el visitante lo decide (sin reproducción automática).
+
+No disponible sin iniciar sesión: historias destacadas (EQUIPO, SERVICIOS, TARIFAS) y publicaciones anteriores a las 12 visibles. No se encontraron productos en el perfil público, por eso el filtro "Productos" se oculta hasta que existan.
+
+## Contenido educativo
+
+Los artículos y temas de bienestar son textos originales en español basados en ASPCA, AVMA, RSPCA, Manual Veterinario Merck, WSAVA, WOAH, ICA y la Ley 1774 de 2016. Cada artículo cita sus fuentes con enlace directo y fecha de revisión, e incluye un aviso de que no reemplaza la consulta veterinaria. `scripts/build.mjs` valida que cada fuente citada exista.
 
 ## Cómo editar el contenido
 
@@ -36,14 +71,14 @@ Un campo vacío (`""` o `null`) se trata como pendiente y el sitio lo oculta o m
 | Número de WhatsApp | `contact.whatsapp` | Tomado de las publicaciones de Instagram (310 555 8484). Confirmar. |
 | Logotipo original | `brand.logo` | Pendiente (se usa un monograma) |
 | Foto principal (hero) | `hero.image` | Pendiente |
-| Fotos de servicios, equipo y galería | `services[].image`, `team[].image`, `gallery[].src` | Pendiente (la galería enlaza a las publicaciones de Instagram mientras tanto) |
+| Fotos y videos del Instagram | `public/assets/meco/` vía `scripts/import_media.py` | Descargados en el equipo de la persona; falta importarlos |
 | Tarifas | `services[].price` | Pendiente (están en la historia destacada "TARIFAS" de Instagram) |
 | Dirección exacta y enlace de Google Maps | `contact.address.street`, `contact.mapsQuery`, `contact.mapsLink` | Pendiente (hoy: La Reforma, Cali) |
 | Horarios | `contact.hours` | Pendiente |
 | Correo electrónico | `contact.email` | Pendiente |
 | Historia de la marca | `about.story` | Pendiente |
 | Testimonios reales | `testimonials` | Pendiente |
-| Dominio | `site.url`, `sitemap.xml`, `robots.txt` | Pendiente |
+| Dominio | `site.url` (luego `node scripts/build.mjs`), `robots.txt` | Pendiente |
 | Imagen para redes (1200×630) | `site.ogImage` | Pendiente |
 
 ## Formulario de contacto

@@ -1,60 +1,50 @@
 /* ==========================================================
-   MECO Mundo Canino — Lógica del sitio
-   Todo el contenido comercial se lee de window.MECO_CONFIG
-   (assets/js/config.js). No edites este archivo para cambiar
-   textos, precios o fotos.
+   MECO Mundo Canino — Página principal
+   Textos comerciales: assets/js/config.js
+   Multimedia, bienestar y artículos: data/* → assets/js/content.js
    ========================================================== */
 (function () {
   "use strict";
-
-  const C = window.MECO_CONFIG || {};
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const has = (v) => v !== null && v !== undefined && String(v).trim() !== "";
-  const esc = (s) =>
-    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const { C, $, $$, has, esc, icon, waUrl, waMsg, igUrl, waNumber, reveal, openDialog } = window.MECO;
+  const K = window.MECO_CONTENT || { media: { items: [], brand: {} }, bienestar: [], articulos: [], fuentes: {}, mensajes: {} };
+  const ITEMS = K.media.items || [];
   const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), C);
-  const icon = (id, cls = "ico") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const waLink = (text, cls, label, aria = "", withIcon = true) => {
+    const u = waUrl(text);
+    return `<a class="${cls}" ${u ? `href="${u}" target="_blank" rel="noopener"` : 'href="#contacto"'} ${aria ? `aria-label="${esc(aria)}"` : ""}>${withIcon ? icon("wa") + " " : ""}${label}</a>`;
+  };
+  const fmtDate = (iso) =>
+    iso ? new Date(iso + "T12:00:00").toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }) : "";
 
-  document.documentElement.classList.add("js");
+  /* Busca una imagen real importada desde Instagram (contentRef) */
+  function refImage(ref, kind = "thumb") {
+    if (!ref) return null;
+    const it = ITEMS.find((x) => x.id === ref.id);
+    if (!it || !it.available) return null;
+    const m = it.media[ref.index || 0];
+    if (!m) return null;
+    if (m.type === "video") return kind === "full" ? m.poster || m.thumb : m.thumb || m.poster;
+    return kind === "full" ? m.file : m.thumb || m.file;
+  }
+  const artCover = (iconId, tone, extra = "") =>
+    `<div class="art-cover tone-${esc(tone || "royal")} ${extra}"><svg class="art-paw" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-paw"/></svg>${icon(iconId || "paw", "art-ico")}</div>`;
 
-  /* ---------------- WhatsApp ---------------- */
-  const waNumber = String(get("contact.whatsapp") || "").replace(/\D/g, "");
-  function waUrl(text) {
-    if (!waNumber) return null;
-    return `https://wa.me/${waNumber}?text=${encodeURIComponent(text || C.whatsappMessages?.general || "")}`;
-  }
-  function waMsg(key, vars = {}) {
-    const tpl = (C.whatsappMessages && C.whatsappMessages[key]) || C.whatsappMessages?.general || "Hola";
-    return tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
-  }
-  function bindWa(el, key, vars) {
-    const url = waUrl(waMsg(key, vars));
-    if (url) {
-      el.href = url;
-      el.target = "_blank";
-      el.rel = "noopener";
-    } else {
-      // Sin número configurado: el botón lleva al formulario de contacto.
-      el.href = "#contacto";
-      el.removeAttribute("target");
-    }
-  }
-
-  /* ---------------- Textos simples ---------------- */
+  /* ---------------- Textos ---------------- */
   $$("[data-text]").forEach((el) => {
     const v = get(el.dataset.text);
     if (has(v)) el.textContent = v;
   });
-
-  // Resalta "mejor amigo" en el título del hero
   const heroTitle = $(".hero-title");
   if (heroTitle && /mejor amigo/i.test(heroTitle.textContent)) {
     heroTitle.innerHTML = esc(heroTitle.textContent).replace(/(mejor amigo)/i, '<span class="hl">$1</span>');
   }
+  $$("[data-msg]").forEach((el) => { const m = K.mensajes[el.dataset.msg]; if (m?.texto) el.textContent = m.texto; });
+  $$("[data-msg-sub]").forEach((el) => {
+    const m = K.mensajes[el.dataset.msgSub];
+    if (m?.sub) el.textContent = m.sub;
+    else if (!el.textContent.trim()) el.remove();
+  });
 
-  /* ---------------- Logo ---------------- */
   if (has(C.brand?.logo)) {
     $$("[data-logo]").forEach((a) => {
       a.innerHTML = `<img class="brand-logo" src="${esc(C.brand.logo)}" alt="${esc(C.brand.name)}" width="160" height="48">`;
@@ -62,13 +52,14 @@
   }
 
   /* ---------------- Hero ---------------- */
-  if (has(C.hero?.image)) {
-    const frame = $(".hero-frame");
-    frame.innerHTML = `<img src="${esc(C.hero.image)}" alt="${esc(C.hero.imageAlt || C.brand?.name)}" fetchpriority="high" decoding="async">`;
+  const heroImg = has(C.hero?.image) ? C.hero.image : refImage(C.hero?.contentRef, "full");
+  if (heroImg) {
+    $(".hero-frame").innerHTML = `<img src="${esc(heroImg)}" alt="${esc(C.hero.imageAlt || C.brand?.name)}" fetchpriority="high" decoding="async">`;
   }
 
   /* ---------------- Promociones ---------------- */
-  const today = new Date().toISOString().slice(0, 10);
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const promos = (C.promotions || []).filter((p) => has(p.text) && (!p.until || p.until >= today));
   if (promos.length) {
     const bar = $("#promo");
@@ -88,9 +79,8 @@
     $("p", st).textContent = about.story;
     st.hidden = false;
   }
-  const media = $("#about-media");
   const aboutImgs = (about.images || []).filter((i) => has(i.src || i));
-  media.innerHTML =
+  $("#about-media").innerHTML =
     aboutImgs
       .slice(0, 3)
       .map((i) => `<img src="${esc(i.src || i)}" alt="${esc(i.alt || "Instalaciones de MECO Mundo Canino")}" loading="lazy" decoding="async">`)
@@ -100,31 +90,26 @@
       <blockquote>“Porque educar a tu perro no se trata solamente de conseguir un «sentado» o un «quieto», se trata de darle herramientas para desenvolverse mejor en el mundo.”</blockquote>
       <cite>MECO · Mundo Canino</cite>
     </div>`;
-
-  $("#differentiators").innerHTML = (about.differentiators || []).map((d) => `<li>${icon("check")}<span>${esc(d)}</span></li>`).join("");
+  $("#differentiators").innerHTML = (about.differentiators || []).map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("");
   $("#values").innerHTML = (about.values || [])
-    .map(
-      (v, i) => `<article class="value-card"><span class="num">0${i + 1}</span><h3>${esc(v.name)}</h3><p>${esc(v.text)}</p></article>`
-    )
+    .map((v, i) => `<article class="value-card"><span class="num">0${i + 1}</span><h3>${esc(v.name)}</h3><p>${esc(v.text)}</p></article>`)
     .join("");
   $("#facilities").innerHTML = (C.facilities || [])
-    .map(
-      (f) => `<div class="facility"><span class="f-ico">${icon(f.icon)}</span><div><strong>${esc(f.name)}</strong><span>${esc(f.text)}</span></div></div>`
-    )
+    .map((f) => `<div class="facility"><span class="f-ico">${icon(f.icon)}</span><div><strong>${esc(f.name)}</strong><span>${esc(f.text)}</span></div></div>`)
     .join("");
-
   const team = (C.team || []).filter((t) => has(t.name));
   if (!team.length) $("#team-wrap").hidden = true;
   $("#team").innerHTML = team
     .map((t) => {
       const initials = t.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
-      const url = waUrl(waMsg("team", { persona: t.name.split(" ")[0] }));
+      const img = has(t.image) ? t.image : refImage(t.contentRef);
+      const first = t.name.split(" ")[0];
       return `<article class="team-card">
-        <div class="avatar">${has(t.image) ? `<img src="${esc(t.image)}" alt="${esc(t.name)}" loading="lazy">` : esc(initials)}</div>
+        <div class="avatar">${img ? `<img src="${esc(img)}" alt="${esc(t.name)}" loading="lazy">` : esc(initials)}</div>
         <div>
           <h4>${esc(t.name)}</h4><span class="role">${esc(t.role)}</span>
           <p>${esc(t.bio)}</p>
-          ${url ? `<a href="${url}" target="_blank" rel="noopener">${icon("wa")} Hablar con ${esc(t.name.split(" ")[0])}</a>` : ""}
+          ${waNumber ? waLink(waMsg("team", { persona: first }), "team-wa", `Hablar con ${esc(first)}`) : ""}
         </div>
       </article>`;
     })
@@ -134,16 +119,15 @@
   const services = C.services || [];
   $("#services-grid").innerHTML = services
     .map((s) => {
-      const media = has(s.image)
-        ? `<img src="${esc(s.image)}" alt="${esc(s.name)} en MECO Mundo Canino" loading="lazy" decoding="async">`
+      const img = has(s.image) ? s.image : refImage(s.contentRef);
+      const media = img
+        ? `<img src="${esc(img)}" alt="${esc(s.name)} en MECO Mundo Canino" loading="lazy" decoding="async">`
         : `<span class="s-ico">${icon(s.icon || "paw")}</span>`;
       const price = has(s.price)
         ? `<p class="service-price">${esc(s.price)}${has(s.priceNote) ? ` <small>${esc(s.priceNote)}</small>` : ""}</p>`
         : `<p class="service-price is-pending">Precio a consultar</p>`;
-      const info = waUrl(waMsg("serviceInfo", { servicio: s.name.toLowerCase() }));
-      const avail = waUrl(waMsg("serviceAvailability", { servicio: s.name.toLowerCase() }));
-      const target = (u) => (u ? `href="${u}" target="_blank" rel="noopener"` : `href="#contacto" data-prefill="${esc(s.name)}"`);
-      return `<article class="service-card" id="servicio-${esc(s.id)}">
+      const name = s.name.toLowerCase();
+      return `<article class="service-card${img ? " has-photo" : ""}" id="servicio-${esc(s.id)}">
         <div class="service-media">${s.featured ? '<span class="service-badge">Destacado</span>' : ""}${media}</div>
         <div class="service-body">
           <h3>${esc(s.name)}</h3>
@@ -152,8 +136,8 @@
           <ul class="service-features">${(s.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
           ${price}
           <div class="service-actions">
-            <a class="btn btn-outline btn-sm" ${target(info)} aria-label="Consultar por ${esc(s.name)}">Consultar</a>
-            <a class="btn btn-wa btn-sm" ${target(avail)} aria-label="Ver disponibilidad de ${esc(s.name)}">${icon("wa")} Disponibilidad</a>
+            ${waLink(waMsg("serviceInfo", { servicio: name }), "btn btn-outline btn-sm", "Más información", `Más información sobre ${s.name}`, false)}
+            ${waLink(waMsg("serviceAvailability", { servicio: name }), "btn btn-wa btn-sm", "Disponibilidad", `Consultar disponibilidad de ${s.name}`)}
           </div>
         </div>
       </article>`;
@@ -161,97 +145,201 @@
     .join("");
   if (services.some((s) => has(s.price))) $("#price-note").textContent = "Precios sujetos a disponibilidad. Escríbenos para confirmar.";
 
-  /* ---------------- Galería ---------------- */
-  const gallery = C.gallery || [];
-  const catNames = { mascotas: "Mascotas", trabajos: "Trabajos", instalaciones: "Instalaciones", productos: "Productos" };
-  const cats = [...new Set(gallery.map((g) => g.category).filter(Boolean))];
-  const filters = $("#gallery-filters");
-  if (cats.length > 1) {
-    filters.innerHTML =
-      `<button class="chip" type="button" data-cat="all" aria-pressed="true">Todo</button>` +
-      cats.map((c) => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(catNames[c] || c)}</button>`).join("");
-  } else filters.hidden = true;
+  /* ---------------- Bienestar ---------------- */
+  const FU = K.fuentes || {};
+  const artBySlug = (slug) => K.articulos.find((a) => a.slug === slug);
+  $("#wb-grid").innerHTML = (K.bienestar || [])
+    .map((b, i) => {
+      const img = has(b.image) ? `<div class="art-cover"><img src="${esc(b.image)}" alt="" loading="lazy"></div>` : artCover(b.icon, b.tone);
+      return `<article class="wb-card${i === 0 ? " wb-feature" : ""}">
+        ${img}
+        <div class="wb-body-card">
+          <h3>${esc(b.titulo)}</h3>
+          <p>${esc(b.descripcion)}</p>
+          <ul class="wb-tags">${b.puntos.slice(0, 3).map((p) => `<li>${esc(p[0])}</li>`).join("")}</ul>
+          <button class="btn btn-outline btn-sm" type="button" data-wb="${esc(b.id)}">Leer más ${icon("arrow")}</button>
+        </div>
+      </article>`;
+    })
+    .join("");
+  const wbDialog = $("#wb-dialog");
+  $("#wb-grid").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-wb]");
+    if (!btn) return;
+    const b = K.bienestar.find((x) => x.id === btn.dataset.wb);
+    $(".wb-body", wbDialog).innerHTML = `
+      <p class="eyebrow">Mucho más que cuidarlos</p>
+      <h2 id="wb-title">${esc(b.titulo)}</h2>
+      <p class="section-lead">${esc(b.descripcion)}</p>
+      <dl class="wb-points">${b.puntos.map((p) => `<div><dt>${esc(p[0])}</dt><dd>${esc(p[1])}</dd></div>`).join("")}</dl>
+      ${b.articulos.length ? `<h3 class="wb-sub">Lee más en El Mundo Canino</h3><ul class="wb-links">${b.articulos
+        .map(artBySlug)
+        .filter(Boolean)
+        .map((a) => `<li><a href="mundo-canino/${esc(a.slug)}/">${icon("book")} ${esc(a.titulo)}</a></li>`)
+        .join("")}</ul>` : ""}
+      <h3 class="wb-sub">Fuentes</h3>
+      <ul class="wb-sources">${b.fuentes.map((k) => FU[k]).filter(Boolean).map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.org)} — ${esc(f.titulo)} ${icon("ext")}</a></li>`).join("")}</ul>
+      <p class="disclaimer">${icon("alert")}<span>Información orientativa. No reemplaza la valoración de un médico veterinario.</span></p>
+      <div class="wb-actions">${waLink(waMsg("wellness", { tema: b.titulo.toLowerCase() }), "btn btn-wa", "Consultar por WhatsApp")}</div>`;
+    openDialog(wbDialog);
+  });
 
+  /* ---------------- Galería multimedia ---------------- */
+  const FILTERS = [
+    ["all", "Todo"],
+    ["fotos", "Fotografías"],
+    ["videos", "Videos"],
+    ["servicios", "Servicios"],
+    ["productos", "Productos"],
+    ["comunidad", "Comunidad canina"],
+    ["consejos", "Consejos y bienestar"],
+  ].filter(([k]) => k === "all" || ITEMS.some((it) => it.filters.includes(k)));
+  const filtersEl = $("#gallery-filters");
+  filtersEl.innerHTML = FILTERS.map(([k, l], i) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${i === 0}">${l}</button>`).join("");
   const grid = $("#gallery-grid");
-  function renderGallery(cat) {
-    const items = gallery.map((g, i) => ({ ...g, i })).filter((g) => cat === "all" || g.category === cat);
-    grid.innerHTML = items
-      .map((g) => {
-        const local = has(g.src);
-        const thumb = g.type === "video" ? g.poster : g.src;
-        const visual = has(thumb)
-          ? `<img src="${esc(thumb)}" alt="${esc(g.caption || "Galería MECO")}" loading="lazy" decoding="async">`
-          : `<svg class="g-paw" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-paw"/></svg>`;
-        const play = g.type === "video" ? `<span class="g-play">${icon("play")}</span>` : "";
-        const sub = local ? (g.type === "video" ? "Ver video" : "Ampliar") : `${icon("ig")} Ver en Instagram`;
-        const inner = `${visual}${play}<span class="g-cap"><strong>${esc(g.caption)}</strong><small>${sub}</small></span>`;
-        if (local) return `<button type="button" class="g-item" data-index="${g.i}" aria-label="Abrir: ${esc(g.caption)}">${inner}</button>`;
-        if (has(g.instagram)) return `<a class="g-item" href="${esc(g.instagram)}" target="_blank" rel="noopener" aria-label="${esc(g.caption)} (abre Instagram)">${inner}</a>`;
-        return "";
-      })
-      .join("");
-    observeGallery();
+  const typeLabel = (it) => (it.type === "reel" ? "Reel" : it.type === "carousel" ? `${it.media.length} fotos` : "Foto");
+  const typeIcon = (it) => (it.type === "reel" ? "play" : it.type === "carousel" ? "layers" : "ig");
+  const tones = ["royal", "navy", "sky", "coral"];
+
+  function thumbHtml(it, i) {
+    const m = it.media[0];
+    const src = it.available ? (m.type === "video" ? m.thumb || m.poster : m.thumb || m.file) : null;
+    return src
+      ? `<img src="${esc(src)}" alt="${esc(it.name)}" loading="lazy" decoding="async">`
+      : `<span class="g-art tone-${tones[i % tones.length]}"><svg class="g-paw" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-paw"/></svg></span>`;
   }
-  filters.addEventListener("click", (e) => {
+  function renderGallery(cat) {
+    const list = ITEMS.filter((it) => cat === "all" || it.filters.includes(cat));
+    grid.innerHTML = list
+      .map((it) => `<button type="button" class="g-item${it.type === "reel" ? " is-reel" : ""}" data-id="${esc(it.id)}" aria-label="Abrir: ${esc(it.name)} (${typeLabel(it)})">
+          ${thumbHtml(it, ITEMS.indexOf(it))}
+          <span class="g-badge">${icon(typeIcon(it))} ${typeLabel(it)}</span>
+          ${it.type === "reel" ? `<span class="g-play">${icon("play")}</span>` : ""}
+          <span class="g-cap"><strong>${esc(it.name)}</strong><small>${fmtDate(it.date)}</small></span>
+        </button>`)
+      .join("");
+    $$(".g-item", grid).forEach((el, i) => (el.style.transitionDelay = `${(i % 4) * 60}ms`));
+    reveal(grid);
+  }
+  filtersEl.addEventListener("click", (e) => {
     const b = e.target.closest("[data-cat]");
     if (!b) return;
-    $$("[data-cat]", filters).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $$("[data-cat]", filtersEl).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     renderGallery(b.dataset.cat);
   });
+  renderGallery("all");
 
-  // Lightbox (solo para fotos/videos subidos al sitio)
-  const lb = $("#lightbox");
-  const lbMedia = $(".lb-media", lb);
-  const lbCap = $("figcaption", lb);
-  const localItems = () => gallery.map((g, i) => ({ ...g, i })).filter((g) => has(g.src));
-  let lbIndex = 0;
-  let lastFocus = null;
-  function showLb(idx) {
-    const list = localItems();
-    if (!list.length) return;
-    lbIndex = (idx + list.length) % list.length;
-    const g = list[lbIndex];
-    lbMedia.innerHTML =
-      g.type === "video"
-        ? `<video src="${esc(g.src)}" ${has(g.poster) ? `poster="${esc(g.poster)}"` : ""} controls playsinline autoplay></video>`
-        : `<img src="${esc(g.src)}" alt="${esc(g.caption || "")}">`;
-    lbCap.textContent = g.caption || "";
-    $$(".lb-nav", lb).forEach((b) => (b.hidden = list.length < 2));
-  }
-  function openLb(galleryIndex) {
-    lastFocus = document.activeElement;
-    const pos = localItems().findIndex((g) => g.i === galleryIndex);
-    showLb(Math.max(0, pos));
-    lb.hidden = false;
-    document.body.style.overflow = "hidden";
-    $(".lb-close", lb).focus();
-  }
-  function closeLb() {
-    lb.hidden = true;
-    lbMedia.innerHTML = "";
-    document.body.style.overflow = "";
-    lastFocus && lastFocus.focus();
-  }
-  grid.addEventListener("click", (e) => {
-    const b = e.target.closest("button.g-item");
-    if (b) openLb(Number(b.dataset.index));
-  });
-  $(".lb-close", lb).addEventListener("click", closeLb);
-  $(".lb-prev", lb).addEventListener("click", () => showLb(lbIndex - 1));
-  $(".lb-next", lb).addEventListener("click", () => showLb(lbIndex + 1));
-  lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
-  document.addEventListener("keydown", (e) => {
-    if (lb.hidden) return;
-    if (e.key === "Escape") closeLb();
-    if (e.key === "ArrowLeft") showLb(lbIndex - 1);
-    if (e.key === "ArrowRight") showLb(lbIndex + 1);
-    if (e.key === "Tab") {
-      const f = $$("button:not([hidden]), video", lb);
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  /* Visor: fotos, carruseles y videos (con controles, sin sonido automático) */
+  const viewer = $("#media-viewer");
+  const stage = $(".mv-media", viewer);
+  let cur = null, idx = 0;
+  function drawMedia() {
+    const m = cur.media[idx];
+    const many = cur.available && cur.media.length > 1;
+    $$(".lb-nav", viewer).forEach((b) => (b.hidden = !many));
+    if (!cur.available) {
+      // Inserción oficial de Instagram mientras el archivo original no esté en el sitio
+      const embed = `https://www.instagram.com/${cur.type === "reel" ? "reel" : "p"}/${cur.id}/embed/captioned/`;
+      stage.innerHTML = `<div class="mv-embed"><iframe src="${embed}" title="Publicación de Instagram: ${esc(cur.name)}" loading="lazy" allowfullscreen scrolling="no"></iframe></div>`;
+      return;
     }
+    stage.innerHTML =
+      m.type === "video"
+        ? `<video src="${esc(m.file)}" ${m.poster ? `poster="${esc(m.poster)}"` : ""} controls playsinline preload="metadata"${m.width ? ` width="${m.width}" height="${m.height}"` : ""}></video>`
+        : `<img src="${esc(m.file)}" alt="${esc(cur.name)}${many ? ` (${idx + 1} de ${cur.media.length})` : ""}"${m.width ? ` width="${m.width}" height="${m.height}"` : ""}>`;
+    if (many) stage.insertAdjacentHTML("beforeend", `<span class="mv-count">${idx + 1} / ${cur.media.length}</span>`);
+  }
+  function openViewer(id) {
+    cur = ITEMS.find((x) => x.id === id);
+    if (!cur) return;
+    idx = 0;
+    drawMedia();
+    $(".mv-meta", viewer).textContent = `${typeLabel(cur)} · ${fmtDate(cur.date)}`;
+    $("#mv-title").textContent = cur.name;
+    $(".mv-text", viewer).textContent = cur.text.replace(/\s*#\S+/g, "").trim();
+    $(".mv-actions", viewer).innerHTML = `
+      <a class="btn btn-ghost btn-sm" href="${esc(cur.source)}" target="_blank" rel="noopener">${icon("ig")} Ver en Instagram</a>
+      ${waLink(waMsg("media", { tema: cur.name }), "btn btn-wa btn-sm", "Consultar por WhatsApp")}`;
+    openDialog(viewer);
+  }
+  $(".lb-prev", viewer).addEventListener("click", () => { idx = (idx - 1 + cur.media.length) % cur.media.length; drawMedia(); });
+  $(".lb-next", viewer).addEventListener("click", () => { idx = (idx + 1) % cur.media.length; drawMedia(); });
+  document.addEventListener("keydown", (e) => {
+    if (viewer.hidden || !cur?.available || cur.media.length < 2) return;
+    if (e.key === "ArrowLeft") $(".lb-prev", viewer).click();
+    if (e.key === "ArrowRight") $(".lb-next", viewer).click();
   });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-id]");
+    if (b) openViewer(b.dataset.id);
+  });
+
+  /* ---------------- El Mundo Canino ---------------- */
+  $("#art-grid").innerHTML = (K.articulos || [])
+    .slice(0, 6)
+    .map((a) => `<article class="art-card">
+        <a href="mundo-canino/${esc(a.slug)}/" class="art-card-link">
+          ${a.cover?.image ? `<div class="art-cover"><img src="${esc(a.cover.image)}" alt="" loading="lazy"></div>` : artCover(a.cover?.icon, a.cover?.tone)}
+          <div class="art-card-body">
+            <span class="art-cat">${esc(a.categoria)} · ${a.lectura} min</span>
+            <h3>${esc(a.titulo)}</h3>
+            <p>${esc(a.resumen)}</p>
+            <span class="art-more">Leer artículo ${icon("arrow")}</span>
+          </div>
+        </a>
+      </article>`)
+    .join("");
+
+  /* ---------------- Comunidad ---------------- */
+  const stories = ITEMS.filter((it) => it.filters.includes("comunidad"));
+  $("#stories").innerHTML = stories
+    .map((it, i) => `<article class="story">
+        <button type="button" class="story-media" data-id="${esc(it.id)}" aria-label="Ver: ${esc(it.name)}">
+          ${thumbHtml(it, i + 1)}
+          ${it.type === "reel" ? `<span class="g-play">${icon("play")}</span>` : ""}
+        </button>
+        <div class="story-body">
+          <span class="art-cat">${fmtDate(it.date)}</span>
+          <h3>${esc(it.name)}</h3>
+          <p>${esc(it.text.replace(/\s*#\S+/g, "").trim())}</p>
+          <a class="story-link" href="${esc(it.source)}" target="_blank" rel="noopener">${icon("ig")} Ver publicación original</a>
+        </div>
+      </article>`)
+    .join("");
+  if (!stories.length) $("#comunidad").hidden = true;
+
+  /* ---------------- Instagram ---------------- */
+  $("#insta-bio").innerHTML = (K.media.brand?.bio || []).map((l) => `<li>${esc(l)}</li>`).join("");
+  const feed = [...ITEMS].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 9);
+  $("#insta-feed").innerHTML = feed
+    .map((it, i) => `<a class="insta-tile" href="${esc(it.source)}" target="_blank" rel="noopener" aria-label="${esc(it.name)}: ver en Instagram">
+        ${thumbHtml(it, i)}
+        <span class="insta-type">${icon(typeIcon(it))}</span>
+        <span class="insta-cap">${esc(it.name)}</span>
+      </a>`)
+    .join("");
+  $("#insta-note").textContent = `Selección de publicaciones del perfil, actualizada el ${fmtDate(K.media._info?.recopilado || K.generado)}. Para ver lo más reciente, visita Instagram.`;
+
+  /* ---------------- Fuentes ---------------- */
+  const ORG_INFO = {
+    ASPCA: "Seguridad, alimentación, aseo y cuidado general de perros.",
+    AVMA: "Chequeos preventivos, vacunas, calor y esterilización.",
+    RSPCA: "Comportamiento, lenguaje corporal y entorno del perro.",
+    "Merck Veterinary Manual": "Referencia veterinaria: cuidado de rutina, cachorros y señales de dolor.",
+    WSAVA: "Guías globales de nutrición, vacunación y manejo del dolor.",
+    WOAH: "Bienestar animal y tenencia responsable de perros.",
+    ICA: "Requisitos sanitarios para viajar con perros desde Colombia.",
+    "Congreso de Colombia (Función Pública)": "Ley 1774 de 2016: los animales como seres sintientes.",
+  };
+  const byOrg = {};
+  Object.values(FU).forEach((f) => (byOrg[f.org] = byOrg[f.org] || []).push(f));
+  $("#org-grid").innerHTML = Object.entries(byOrg)
+    .map(([org, list]) => `<article class="org-card">
+        <h3>${esc(org)}</h3>
+        <p>${esc(ORG_INFO[org] || "")}</p>
+        <ul>${list.map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titulo)} ${icon("ext")}</a></li>`).join("")}</ul>
+      </article>`)
+    .join("");
 
   /* ---------------- Testimonios ---------------- */
   const testis = (C.testimonials || []).filter((t) => has(t.text) && has(t.name));
@@ -271,14 +359,13 @@
         )
         .join("")
     : `<div class="testi-empty">
-        <span class="t-ico" aria-hidden="true">💬</span>
+        <span class="t-ico" aria-hidden="true">${icon("heart")}</span>
         <div><h3>Muy pronto, las historias de nuestras familias</h3><p>¿Tu perro ya vivió la experiencia MECO? Nos encantaría conocer tu opinión.</p></div>
-        <a class="btn btn-ghost" data-instagram href="#" target="_blank" rel="noopener">${icon("ig")} Cuéntanos en Instagram</a>
+        <a class="btn btn-ghost" href="${igUrl || "#contacto"}" target="_blank" rel="noopener">${icon("ig")} Cuéntanos en Instagram</a>
       </div>`;
 
   /* ---------------- Contacto ---------------- */
   const ct = C.contact || {};
-  const igUrl = has(ct.instagram) ? `https://www.instagram.com/${ct.instagram.replace(/^@/, "")}/` : null;
   const addr = ct.address || {};
   const addrText = [addr.street, addr.neighborhood, addr.city].filter(has).join(", ");
   const rows = [
@@ -289,15 +376,10 @@
     has(addrText) && {
       ic: "pin",
       label: has(addr.street) ? "Dirección" : "Ubicación",
-      html: has(ct.mapsLink)
-        ? `<a href="${esc(ct.mapsLink)}" target="_blank" rel="noopener">${esc(addrText)}</a>`
-        : `<span class="v">${esc(addrText)}</span>`,
+      html: has(ct.mapsLink) ? `<a href="${esc(ct.mapsLink)}" target="_blank" rel="noopener">${esc(addrText)}</a>` : `<span class="v">${esc(addrText)}</span>`,
     },
   ].filter(Boolean);
-  $("#contact-list").innerHTML = rows
-    .map((r) => `<li><span class="c-ico">${icon(r.ic)}</span><div><small>${r.label}</small>${r.html}</div></li>`)
-    .join("");
-
+  $("#contact-list").innerHTML = rows.map((r) => `<li><span class="c-ico">${icon(r.ic)}</span><div><small>${r.label}</small>${r.html}</div></li>`).join("");
   const hours = (ct.hours || []).filter((h) => has(h.days));
   $("#hours").innerHTML = `<h3>${icon("clock")} Horarios de atención</h3>${
     hours.length
@@ -305,7 +387,6 @@
       : `<p>Escríbenos por WhatsApp para confirmar horarios de ingreso y recogida.</p>`
   }${has(ct.hoursNote) ? `<p>${esc(ct.hoursNote)}</p>` : ""}`;
 
-  // Mapa: se carga al hacer clic (no afecta la carga inicial)
   const mapBtn = $("#map-load");
   if (has(ct.mapsQuery)) {
     $("span", mapBtn).insertAdjacentHTML("afterend", `<small>${esc(addrText || ct.mapsQuery)}</small>`);
@@ -315,14 +396,6 @@
       )}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
     });
   } else $("#map-wrap").hidden = true;
-
-  /* ---------------- Enlaces globales ---------------- */
-  $$("[data-wa]").forEach((el) => bindWa(el, el.dataset.wa));
-  $$("[data-instagram]").forEach((el) => {
-    if (igUrl) el.href = igUrl;
-    else el.hidden = true;
-  });
-  $("#year").textContent = new Date().getFullYear();
 
   /* ---------------- Formulario ---------------- */
   const form = $("#contact-form");
@@ -338,19 +411,11 @@
     ? "Se abrirá WhatsApp con tu mensaje listo; solo tienes que presionar enviar."
     : "";
 
-  // Prefill desde botones de servicio sin WhatsApp
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("[data-prefill]");
-    if (!a) return;
-    const opt = [...sel.options].find((o) => o.text === a.dataset.prefill);
-    if (opt) sel.value = opt.value;
-  });
-
   const rules = {
     name: (v) => (v.trim().length >= 2 ? "" : "Escribe tu nombre."),
     phone: (v) => {
-      const d = v.replace(/\D/g, "");
-      return d.length >= 7 && d.length <= 15 ? "" : "Escribe un teléfono válido (7 a 15 dígitos).";
+      const dd = v.replace(/\D/g, "");
+      return dd.length >= 7 && dd.length <= 15 ? "" : "Escribe un teléfono válido (7 a 15 dígitos).";
     },
     pet: (v) => (v.trim().length >= 1 ? "" : "¿Cómo se llama tu mascota?"),
     type: (v) => (v ? "" : "Selecciona el tipo de consulta."),
@@ -361,41 +426,33 @@
     const fn = rules[el.name];
     if (!fn) return true;
     const msg = fn(el.value);
-    const field = el.closest(".field");
-    field.classList.toggle("has-error", !!msg);
+    el.closest(".field").classList.toggle("has-error", !!msg);
     el.setAttribute("aria-invalid", msg ? "true" : "false");
     el.setAttribute("aria-describedby", errIds[el.name]);
     $("#" + errIds[el.name]).textContent = msg;
     return !msg;
   }
   form.addEventListener("blur", (e) => { if (e.target.name in rules) validateField(e.target); }, true);
-  form.addEventListener("input", (e) => {
-    if (e.target.closest(".field")?.classList.contains("has-error")) validateField(e.target);
-  });
-
+  form.addEventListener("input", (e) => { if (e.target.closest(".field")?.classList.contains("has-error")) validateField(e.target); });
   function setStatus(type, html) {
     statusEl.className = `form-status field-full ${type}`;
     statusEl.innerHTML = html;
     statusEl.hidden = false;
   }
-
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     statusEl.hidden = true;
     const fields = Object.keys(rules).map((n) => form.elements[n]);
-    const ok = fields.map(validateField).every(Boolean);
-    if (!ok) {
+    if (!fields.map(validateField).every(Boolean)) {
       fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus();
       return;
     }
-    if (form.elements.website.value) return; // spam
-
-    const d = Object.fromEntries(new FormData(form));
-    delete d.website;
+    if (form.elements.website.value) return;
+    const dd = Object.fromEntries(new FormData(form));
+    delete dd.website;
     const text =
       `Hola, MECO Mundo Canino. Les escribo desde la página web.\n\n` +
-      `• Nombre: ${d.name.trim()}\n• Teléfono: ${d.phone.trim()}\n• Mascota: ${d.pet.trim()}\n• Consulta: ${d.type}\n\n${d.message.trim()}`;
-
+      `• Nombre: ${dd.name.trim()}\n• Teléfono: ${dd.phone.trim()}\n• Mascota: ${dd.pet.trim()}\n• Consulta: ${dd.type}\n\n${dd.message.trim()}`;
     if (has(endpoint)) {
       submitBtn.classList.add("is-loading");
       submitBtn.disabled = true;
@@ -403,24 +460,20 @@
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...d, _subject: `Nueva solicitud web: ${d.type}` }),
+          body: JSON.stringify({ ...dd, _subject: `Nueva solicitud web: ${dd.type}` }),
         });
         if (!res.ok) throw new Error(String(res.status));
         setStatus("ok", "¡Gracias! Recibimos tu solicitud y te contactaremos pronto. 🐾");
         form.reset();
       } catch (err) {
         const url = waUrl(text);
-        setStatus(
-          "err",
-          `No pudimos enviar tu solicitud en este momento.${url ? ` <a href="${url}" target="_blank" rel="noopener">Envíala por WhatsApp</a>.` : " Inténtalo de nuevo en unos minutos."}`
-        );
+        setStatus("err", `No pudimos enviar tu solicitud en este momento.${url ? ` <a href="${url}" target="_blank" rel="noopener">Envíala por WhatsApp</a>.` : " Inténtalo de nuevo en unos minutos."}`);
       } finally {
         submitBtn.classList.remove("is-loading");
         submitBtn.disabled = false;
       }
       return;
     }
-
     const url = waUrl(text);
     if (!url) {
       setStatus("err", "El formulario aún no tiene un canal de envío configurado. Escríbenos por Instagram mientras tanto.");
@@ -434,69 +487,26 @@
     );
   });
 
-  /* ---------------- Header y menú ---------------- */
-  const header = $(".site-header");
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  const toggle = $(".nav-toggle");
-  const nav = $("#main-nav");
-  const mq = window.matchMedia("(max-width: 960px)");
-  function setMenu(open) {
-    document.body.classList.toggle("nav-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-    if (open) $("a", nav).focus();
-  }
-  toggle.addEventListener("click", () => setMenu(!document.body.classList.contains("nav-open")));
-  nav.addEventListener("click", (e) => { if (e.target.closest("a") && mq.matches) setMenu(false); });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && document.body.classList.contains("nav-open")) { setMenu(false); toggle.focus(); }
-  });
-  mq.addEventListener?.("change", () => setMenu(false));
-
-  // Enlace activo según la sección visible
+  /* ---------------- Navegación activa ---------------- */
   const links = $$('.main-nav ul a[href^="#"]');
   const sections = links.map((a) => $(a.getAttribute("href"))).filter(Boolean);
   if ("IntersectionObserver" in window) {
     const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
-        });
-      },
+      (entries) => entries.forEach((en) => {
+        if (en.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
+      }),
       { rootMargin: "-45% 0px -50% 0px" }
     );
     sections.forEach((s) => spy.observe(s));
   }
+  reveal();
 
-  /* ---------------- Animaciones al hacer scroll ---------------- */
-  let io = null;
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    io = new IntersectionObserver(
-      (entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }),
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    $$(".reveal, .reveal-group").forEach((el) => io.observe(el));
-  } else {
-    $$(".reveal, .reveal-group").forEach((el) => el.classList.add("is-in"));
-  }
-  function observeGallery() {
-    $$(".g-item", grid).forEach((el, i) => {
-      if (io) { el.style.transitionDelay = `${(i % 4) * 60}ms`; io.observe(el); }
-      else el.classList.add("is-in");
-    });
-  }
-  renderGallery("all");
-
-  /* ---------------- SEO: datos estructurados y Open Graph ---------------- */
+  /* ---------------- SEO ---------------- */
   const siteUrl = (C.site?.url || "").replace(/\/$/, "");
-  if (siteUrl) {
-    document.head.insertAdjacentHTML("beforeend", `<link rel="canonical" href="${esc(siteUrl)}/"><meta property="og:url" content="${esc(siteUrl)}/">`);
-  }
-  if (has(C.site?.ogImage)) {
-    const img = /^https?:/.test(C.site.ogImage) ? C.site.ogImage : `${siteUrl}/${C.site.ogImage}`;
+  if (siteUrl) document.head.insertAdjacentHTML("beforeend", `<link rel="canonical" href="${esc(siteUrl)}/"><meta property="og:url" content="${esc(siteUrl)}/">`);
+  const ogImg = has(C.site?.ogImage) ? C.site.ogImage : heroImg;
+  if (ogImg && siteUrl) {
+    const img = /^https?:/.test(ogImg) ? ogImg : `${siteUrl}/${ogImg}`;
     document.head.insertAdjacentHTML("beforeend", `<meta property="og:image" content="${esc(img)}"><meta name="twitter:image" content="${esc(img)}">`);
   }
   const ld = {
@@ -505,17 +515,10 @@
     name: C.brand?.name,
     description: document.querySelector('meta[name="description"]').content,
     areaServed: { "@type": "City", name: addr.city || "Cali" },
-    address: {
-      "@type": "PostalAddress",
-      ...(has(addr.street) && { streetAddress: addr.street }),
-      addressLocality: addr.city,
-      addressRegion: addr.region,
-      addressCountry: addr.country,
-    },
+    address: { "@type": "PostalAddress", ...(has(addr.street) && { streetAddress: addr.street }), addressLocality: addr.city, addressRegion: addr.region, addressCountry: addr.country },
     ...(has(ct.phone) && { telephone: ct.phone }),
     ...(has(ct.email) && { email: ct.email }),
     ...(siteUrl && { url: siteUrl + "/" }),
-    ...(has(C.site?.ogImage) && { image: /^https?:/.test(C.site.ogImage) ? C.site.ogImage : `${siteUrl}/${C.site.ogImage}` }),
     ...(igUrl && { sameAs: [igUrl] }),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -528,7 +531,7 @@
   ldEl.textContent = JSON.stringify(ld);
   document.head.appendChild(ldEl);
 
-  /* ---------------- Google Analytics (solo si hay ID real) ---------------- */
+  /* ---------------- Google Analytics (solo con ID real) ---------------- */
   const ga = C.analytics?.gaMeasurementId;
   if (has(ga) && /^G-[A-Z0-9]+$/i.test(ga)) {
     const s = document.createElement("script");
@@ -539,10 +542,9 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
     window.gtag("config", ga);
-    // Mide los clics de WhatsApp como conversión
     document.addEventListener("click", (e) => {
       const a = e.target.closest('a[href*="wa.me"]');
-      if (a) window.gtag("event", "whatsapp_click", { location: a.dataset.wa || "service" });
+      if (a) window.gtag("event", "whatsapp_click", { location: a.dataset.wa || "contextual" });
     });
   }
 })();

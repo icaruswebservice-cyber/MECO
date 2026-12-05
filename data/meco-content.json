@@ -1,0 +1,435 @@
+{
+  "_info": {
+    "descripcion": "Contenido recopilado del perfil público de Instagram @meco_mundo_canino. Cada recurso conserva su publicación de origen.",
+    "recopilado": "2026-12-05",
+    "perfil": "https://www.instagram.com/meco_mundo_canino/",
+    "available": "false = el archivo aún no está en el proyecto; el sitio usa la inserción oficial de Instagram mientras tanto. Para incorporarlos: python3 scripts/import_media.py CARPETA y luego node scripts/build.mjs",
+    "pendientes": [
+      "Archivos de imagen y video de las 12 publicaciones (descargados en el equipo de la persona como meco_<código>_<n>.webp/.mp4).",
+      "Historias destacadas EQUIPO, SERVICIOS y TARIFAS: requieren iniciar sesión en Instagram.",
+      "Publicaciones anteriores a las 12 visibles sin iniciar sesión, si existen.",
+      "Logotipo original en alta calidad (solo está disponible la foto de perfil de 150 px).",
+      "Fotografías de productos: no se encontraron productos en el perfil público."
+    ]
+  },
+  "brand": {
+    "name": "MECO Mundo Canino",
+    "instagram": "https://www.instagram.com/meco_mundo_canino/",
+    "bio": [
+      "Hotel y Guardería Canina en Cali",
+      "Patio • Piscina • Agility • Gimnasio",
+      "La Reforma - Cali",
+      "¡Reserva en nuestras plataformas!"
+    ],
+    "highlights": [
+      {
+        "name": "EQUIPO",
+        "url": "https://www.instagram.com/stories/highlights/18124815451696406/",
+        "accessible": false
+      },
+      {
+        "name": "SERVICIOS",
+        "url": "https://www.instagram.com/stories/highlights/18108577535464485/",
+        "accessible": false
+      },
+      {
+        "name": "TARIFAS",
+        "url": "https://www.instagram.com/stories/highlights/18213294400347136/",
+        "accessible": false
+      }
+    ],
+    "messages": [
+      "Un segundo hogar para tu mejor amigo.",
+      "Más que un hotel canino: una experiencia pensada para su bienestar.",
+      "Amar también es aprender a entender lo que realmente necesitan.",
+      "Porque entrenar también es jugar, explorar y superar nuevos retos.",
+      "Detrás de cada colita feliz hay un día lleno de actividad y aprendizaje."
+    ],
+    "colors": {
+      "navy": "#0f1c4d",
+      "royal": "#1f4fd8",
+      "sky": "#7fb6f0",
+      "white": "#ffffff"
+    }
+  },
+  "items": [
+    {
+      "id": "Dce9ZNghHV9",
+      "name": "Presentamos a Evert Ramírez, nuestro entrenador canino",
+      "type": "image",
+      "category": "equipo",
+      "filters": [
+        "fotos",
+        "servicios"
+      ],
+      "date": "2026-08-25",
+      "description": "Presentamos a Evert Ramírez, nuestro entrenador canino",
+      "text": "Presentamos a Evert Ramírez, nuestro entrenador canino y una pieza fundamental de MECO Mundo Canino. Con pasión, experiencia y mucho respeto por cada peludo, Evert acompaña a nuestras familias en el camino hacia una convivencia más equilibrada.",
+      "source": "https://www.instagram.com/p/Dce9ZNghHV9/",
+      "available": false,
+      "media": [
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/Dce9ZNghHV9-1.webp",
+          "thumb": "public/assets/meco/gallery/Dce9ZNghHV9-1-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_Dce9ZNghHV9_1.webp",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "id": "Dce8swPhMPu",
+      "name": "Bienestar canino con propósito",
+      "type": "image",
+      "category": "servicios",
+      "filters": [
+        "fotos",
+        "servicios",
+        "consejos"
+      ],
+      "date": "2026-08-25",
+      "description": "Bienestar canino con propósito",
+      "text": "En MECO Mundo Canino trabajamos contigo para entender a tu perro, identificar la raíz de sus conductas y construir soluciones reales y duraderas. Nuestro enfoque combina diagnóstico conductual, planes personalizados, trabajo en equipo y seguimiento de resultados.",
+      "source": "https://www.instagram.com/p/Dce8swPhMPu/",
+      "available": false,
+      "media": [
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/Dce8swPhMPu-1.webp",
+          "thumb": "public/assets/meco/gallery/Dce8swPhMPu-1-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_Dce8swPhMPu_1.webp",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "id": "DdhC2csM_Kf",
+      "name": "Nuestro making off en el día a día",
+      "type": "reel",
+      "category": "servicios",
+      "filters": [
+        "videos",
+        "servicios",
+        "comunidad"
+      ],
+      "date": "2026-09-20",
+      "description": "Nuestro making off en el día a día",
+      "text": "Detrás de cada colita feliz hay un día lleno de juegos, socialización, aprendizaje y mucha diversión. Porque una buena guardería no es solo jugar… ¡también es aprender, socializar y pasarla increíble!",
+      "source": "https://www.instagram.com/reel/DdhC2csM_Kf/",
+      "available": false,
+      "media": [
+        {
+          "type": "video",
+          "file": "public/assets/meco/reels/DdhC2csM_Kf.mp4",
+          "poster": "public/assets/meco/reels/DdhC2csM_Kf-poster.webp",
+          "thumb": "public/assets/meco/reels/DdhC2csM_Kf-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DdhC2csM_Kf_1.mp4",
+          "width": 940,
+          "height": 1671
+        }
+      ]
+    },
+    {
+      "id": "DdaF-bssSQ3",
+      "name": "Adiestramiento canino en Cali",
+      "type": "reel",
+      "category": "servicios",
+      "filters": [
+        "videos",
+        "servicios"
+      ],
+      "date": "2026-09-17",
+      "description": "Adiestramiento canino en Cali",
+      "text": "#adiestramientocanino #hotelparaperros #perroscali #adiestramientocali",
+      "source": "https://www.instagram.com/reel/DdaF-bssSQ3/",
+      "available": false,
+      "media": [
+        {
+          "type": "video",
+          "file": "public/assets/meco/reels/DdaF-bssSQ3.mp4",
+          "poster": "public/assets/meco/reels/DdaF-bssSQ3-poster.webp",
+          "thumb": "public/assets/meco/reels/DdaF-bssSQ3-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DdaF-bssSQ3_1.mp4",
+          "width": 1170,
+          "height": 2080
+        }
+      ]
+    },
+    {
+      "id": "DdMVAj5TBvi",
+      "name": "Cada sesión fortalece el vínculo",
+      "type": "reel",
+      "category": "servicios",
+      "filters": [
+        "videos",
+        "servicios",
+        "consejos"
+      ],
+      "date": "2026-09-12",
+      "description": "Cada sesión fortalece el vínculo",
+      "text": "Porque cada sesión es una oportunidad para aprender, fortalecer el vínculo y avanzar juntos, en MECO trabajamos desde la confianza, la comunicación y el vínculo para construir aprendizajes que perduren.",
+      "source": "https://www.instagram.com/reel/DdMVAj5TBvi/",
+      "available": false,
+      "media": [
+        {
+          "type": "video",
+          "file": "public/assets/meco/reels/DdMVAj5TBvi.mp4",
+          "poster": "public/assets/meco/reels/DdMVAj5TBvi-poster.webp",
+          "thumb": "public/assets/meco/reels/DdMVAj5TBvi-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DdMVAj5TBvi_1.mp4",
+          "width": 940,
+          "height": 1672
+        }
+      ]
+    },
+    {
+      "id": "DdCZX3-NGN-",
+      "name": "Odín, el consentido del hotel",
+      "type": "reel",
+      "category": "dogs",
+      "filters": [
+        "videos",
+        "comunidad"
+      ],
+      "date": "2026-09-08",
+      "description": "Odín, el consentido del hotel",
+      "text": "¡Hoy Odín nos enseña su arduo trabajo! El consentido del hotel nos muestra cómo es su día de guardería: juegos, ejercicio, socialización y entrenamiento.",
+      "source": "https://www.instagram.com/reel/DdCZX3-NGN-/",
+      "available": false,
+      "media": [
+        {
+          "type": "video",
+          "file": "public/assets/meco/reels/DdCZX3-NGN-.mp4",
+          "poster": "public/assets/meco/reels/DdCZX3-NGN--poster.webp",
+          "thumb": "public/assets/meco/reels/DdCZX3-NGN--thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DdCZX3-NGN-_1.mp4",
+          "width": 900,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "id": "DcwGyGeoMxu",
+      "name": "Más que un hotel canino",
+      "type": "carousel",
+      "category": "services",
+      "filters": [
+        "fotos",
+        "servicios"
+      ],
+      "date": "2026-09-01",
+      "description": "Más que un hotel canino",
+      "text": "Más que un hotel canino: una experiencia pensada para su bienestar. En MECO Mundo Canino tu perro disfruta de socialización, juegos, entrenamiento, piscina, paseos y acompañamiento 24/7, en un ambiente seguro, respetuoso y lleno de amor.",
+      "source": "https://www.instagram.com/p/DcwGyGeoMxu/",
+      "available": false,
+      "media": [
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/DcwGyGeoMxu-1.webp",
+          "thumb": "public/assets/meco/gallery/DcwGyGeoMxu-1-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcwGyGeoMxu_1.webp",
+          "width": 1440,
+          "height": 1800
+        },
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/DcwGyGeoMxu-2.webp",
+          "thumb": "public/assets/meco/gallery/DcwGyGeoMxu-2-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcwGyGeoMxu_2.webp",
+          "width": 1440,
+          "height": 1800
+        },
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/DcwGyGeoMxu-3.webp",
+          "thumb": "public/assets/meco/gallery/DcwGyGeoMxu-3-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcwGyGeoMxu_3.webp",
+          "width": 1440,
+          "height": 1800
+        },
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/DcwGyGeoMxu-4.webp",
+          "thumb": "public/assets/meco/gallery/DcwGyGeoMxu-4-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcwGyGeoMxu_4.webp",
+          "width": 1440,
+          "height": 1800
+        },
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/DcwGyGeoMxu-5.webp",
+          "thumb": "public/assets/meco/gallery/DcwGyGeoMxu-5-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcwGyGeoMxu_5.webp",
+          "width": 1440,
+          "height": 1800
+        }
+      ]
+    },
+    {
+      "id": "DcoLrlrkWsY",
+      "name": "Amar también es aprender a entenderlos",
+      "type": "carousel",
+      "category": "gallery",
+      "filters": [
+        "fotos",
+        "consejos"
+      ],
+      "date": "2026-08-29",
+      "description": "Amar también es aprender a entenderlos",
+      "text": "A veces, por amor, hacemos cosas pensando que son lo mejor para nuestros perros… pero amar también es aprender a entender lo que realmente necesitan. Tener muchos juguetes ≠ estar bien estimulado. Cansarlo muchísimo ≠ tener un perro equilibrado. Regañarlo ≠ enseñarle qué hacer.",
+      "source": "https://www.instagram.com/p/DcoLrlrkWsY/",
+      "available": false,
+      "media": [
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/DcoLrlrkWsY-1.webp",
+          "thumb": "public/assets/meco/gallery/DcoLrlrkWsY-1-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcoLrlrkWsY_1.webp",
+          "width": 1440,
+          "height": 1440
+        },
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/DcoLrlrkWsY-2.webp",
+          "thumb": "public/assets/meco/gallery/DcoLrlrkWsY-2-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcoLrlrkWsY_2.webp",
+          "width": 1440,
+          "height": 1440
+        },
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/DcoLrlrkWsY-3.webp",
+          "thumb": "public/assets/meco/gallery/DcoLrlrkWsY-3-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcoLrlrkWsY_3.webp",
+          "width": 1440,
+          "height": 1440
+        },
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/DcoLrlrkWsY-4.webp",
+          "thumb": "public/assets/meco/gallery/DcoLrlrkWsY-4-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcoLrlrkWsY_4.webp",
+          "width": 1440,
+          "height": 1440
+        },
+        {
+          "type": "image",
+          "file": "public/assets/meco/gallery/DcoLrlrkWsY-5.webp",
+          "thumb": "public/assets/meco/gallery/DcoLrlrkWsY-5-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcoLrlrkWsY_5.webp",
+          "width": 1440,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "Dci4WQRxWFq",
+      "name": "Detrás de cámaras con Mora",
+      "type": "reel",
+      "category": "dogs",
+      "filters": [
+        "videos",
+        "comunidad"
+      ],
+      "date": "2026-08-27",
+      "description": "Detrás de cámaras con Mora",
+      "text": "Detrás de cámaras con Mora… porque ser una estrella también tiene sus bloopers. Antes de la toma perfecta hubo miradas a cámara, movimientos inesperados, mucha actitud y, claro… ¡Mora haciendo de las suyas!",
+      "source": "https://www.instagram.com/reel/Dci4WQRxWFq/",
+      "available": false,
+      "media": [
+        {
+          "type": "video",
+          "file": "public/assets/meco/reels/Dci4WQRxWFq.mp4",
+          "poster": "public/assets/meco/reels/Dci4WQRxWFq-poster.webp",
+          "thumb": "public/assets/meco/reels/Dci4WQRxWFq-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_Dci4WQRxWFq_1.mp4",
+          "width": 540,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "id": "DcbqWgJBJ1E",
+      "name": "Agility + propiocepción",
+      "type": "reel",
+      "category": "services",
+      "filters": [
+        "videos",
+        "servicios",
+        "consejos"
+      ],
+      "date": "2026-08-24",
+      "description": "Agility + propiocepción",
+      "text": "A través del agility y los ejercicios de propiocepción canina trabajamos equilibrio, coordinación, concentración, confianza y control corporal. ¡Porque entrenar también es jugar, explorar y superar nuevos retos!",
+      "source": "https://www.instagram.com/reel/DcbqWgJBJ1E/",
+      "available": false,
+      "media": [
+        {
+          "type": "video",
+          "file": "public/assets/meco/reels/DcbqWgJBJ1E.mp4",
+          "poster": "public/assets/meco/reels/DcbqWgJBJ1E-poster.webp",
+          "thumb": "public/assets/meco/reels/DcbqWgJBJ1E-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcbqWgJBJ1E_1.mp4",
+          "width": 720,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "id": "DcWaFKaOEIT",
+      "name": "Desensibilización con Aslan",
+      "type": "reel",
+      "category": "dogs",
+      "filters": [
+        "videos",
+        "servicios",
+        "consejos",
+        "comunidad"
+      ],
+      "date": "2026-08-22",
+      "description": "Desensibilización con Aslan",
+      "text": "Más confianza, menos estrés. La desensibilización canina ayuda a nuestros perros a afrontar estímulos y situaciones con mayor seguridad, calma y bienestar. Con Aslan trabajamos paso a paso, respetando su ritmo y construyendo experiencias positivas.",
+      "source": "https://www.instagram.com/reel/DcWaFKaOEIT/",
+      "available": false,
+      "media": [
+        {
+          "type": "video",
+          "file": "public/assets/meco/reels/DcWaFKaOEIT.mp4",
+          "poster": "public/assets/meco/reels/DcWaFKaOEIT-poster.webp",
+          "thumb": "public/assets/meco/reels/DcWaFKaOEIT-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcWaFKaOEIT_1.mp4",
+          "width": 900,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "id": "DcTnQ1HguSJ",
+      "name": "Un segundo hogar para tu mejor amigo",
+      "type": "reel",
+      "category": "services",
+      "filters": [
+        "videos",
+        "servicios"
+      ],
+      "date": "2026-08-21",
+      "description": "Un segundo hogar para tu mejor amigo",
+      "text": "Juego, descanso, amor y cuidado 24/7. Porque ellos también merecen unas vacaciones llenas de diversión y bienestar. ¿Quieres que tu peludito sea parte de nuestra familia? ¡Te esperamos!",
+      "source": "https://www.instagram.com/reel/DcTnQ1HguSJ/",
+      "available": false,
+      "media": [
+        {
+          "type": "video",
+          "file": "public/assets/meco/reels/DcTnQ1HguSJ.mp4",
+          "poster": "public/assets/meco/reels/DcTnQ1HguSJ-poster.webp",
+          "thumb": "public/assets/meco/reels/DcTnQ1HguSJ-thumb.webp",
+          "original": "public/assets/meco/instagram/meco_DcTnQ1HguSJ_1.mp4",
+          "width": 540,
+          "height": 960
+        }
+      ]
+    }
+  ]
+}
